@@ -117,7 +117,7 @@ export const CASE_STUDIES = [
     subtitle: "Predictable $1.2M Growth in 12 Months",
     description: "A comprehensive lead acquisition system that transformed Moxie Pest Control’s growth—shifting demand into a predictable $1.2M revenue engine through high-efficiency paid search and conversion paths.",
     href: "/case-study/moxiepest",
-    image: "/case-study/moxie/hero-van.webp",
+    image: "/case-study/moxie/10-17-18-M5-1_HEADER.webp",
     metric: "$1.2M",
     metricLabel: "Growth in 12 Months",
     category: "Home Services",

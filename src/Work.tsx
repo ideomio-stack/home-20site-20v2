@@ -552,7 +552,16 @@ export default function Work() {
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-24 mb-40 text-left">
             <div className="col-span-1 lg:col-span-2 space-y-12">
-              <span className="text-4xl font-bold tracking-tighter uppercase">IDEOM.</span>
+              <span className="text-4xl font-bold tracking-tighter uppercase flex items-center leading-none">
+                IDEOM
+                <motion.img
+                  src="/asterisk-transparent-white.png"
+                  alt="*"
+                  className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+                />
+              </span>
               <p className="text-3xl md:text-5xl text-neutral-400 font-medium leading-tight max-w-xl">
                 Transforming the digital landscape through intentional design.
               </p>

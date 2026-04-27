@@ -16,7 +16,14 @@ export default function TermsOfService() {
             className="text-4xl font-bold tracking-tighter text-black flex items-center leading-none"
             style={{ fontFamily: "var(--font-circular)" }}
           >
-            ideom<span className="text-[#1F2F2A] text-[0.92em] translate-y-[14px] leading-none">*</span>
+            IDEOM
+            <motion.img
+              src="/asterisk-transparent-black.png"
+              alt="*"
+              className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+            />
           </Link>
 
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[#6B6B6B]">
@@ -62,7 +69,7 @@ export default function TermsOfService() {
       )}
 
       {/* Content */}
-      <main className="max-w-4xl mx-auto pt-32 pb-24 px-6">
+      <main className="max-w-4xl mx-auto pt-324 px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -207,8 +214,15 @@ export default function TermsOfService() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
             <div className="lg:col-span-2">
-              <Link to="/" className="text-3xl font-bold tracking-tighter block mb-6 text-black">
-                ideom<span className="text-[#1F2F2A]">.</span>
+              <Link to="/" className="text-3xl font-bold tracking-tighter flex items-center leading-none mb-6 text-black" style={{ fontFamily: "var(--font-circular)" }}>
+                IDEOM
+                <motion.img
+                  src="/asterisk-transparent-black.png"
+                  alt="*"
+                  className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+                />
               </Link>
               <p className="text-[#6B6B6B] max-w-sm mb-8">
                 Empowering businesses with innovative digital marketing solutions. Let's create something amazing together.

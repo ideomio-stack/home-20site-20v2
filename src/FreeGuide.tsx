@@ -132,9 +132,8 @@ function EmailGate({
   return (
     <div className="relative">
       <div
-        className={`transition-all duration-700 ${
-          !isUnlocked ? 'blur-2xl select-none pointer-events-none opacity-20' : ''
-        }`}
+        className={`transition-all duration-700 ${!isUnlocked ? 'blur-2xl select-none pointer-events-none opacity-20' : ''
+          }`}
       >
         {children}
       </div>
@@ -278,7 +277,14 @@ export default function FreeGuide() {
             className="text-4xl font-bold tracking-tighter text-black flex items-center leading-none"
             style={{ fontFamily: "var(--font-circular)" }}
           >
-            ideom<span className="text-[#1F2F2A] text-[0.92em] translate-y-[14px] leading-none">*</span>
+            IDEOM
+            <motion.img
+              src="/asterisk-transparent-black.png"
+              alt="*"
+              className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+            />
           </Link>
 
           <div className="hidden md:flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.15em] text-black/60">
@@ -709,8 +715,15 @@ export default function FreeGuide() {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24">
           <div className="space-y-8">
             <Link to="/" className="flex items-center gap-4">
-              <span className="font-bold text-3xl tracking-tighter" style={{ fontFamily: "var(--font-circular)" }}>
-                ideom<span className="text-white/40">.</span>
+              <span className="font-bold text-3xl tracking-tighter flex items-center leading-none" style={{ fontFamily: "var(--font-circular)" }}>
+                IDEOM
+                <motion.img
+                  src="/asterisk-transparent-white.png"
+                  alt="*"
+                  className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+                />
               </span>
             </Link>
             <p className="text-white/40 max-w-md text-lg leading-relaxed">

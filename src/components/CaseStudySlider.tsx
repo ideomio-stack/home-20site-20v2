@@ -1,12 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperClass } from 'swiper';
+import { Autoplay, Navigation } from 'swiper/modules';
 import { CASE_STUDIES } from '../data/siteData';
 import { PremiumArrowButton } from './PremiumArrowButton';
+import 'swiper/css';
+import 'swiper/css/navigation';
 
 export function CaseStudySlider() {
-    const [index, setIndex] = useState(0);
-    const containerRef = useRef<HTMLDivElement>(null);
+    const swiperRef = useRef<SwiperClass | null>(null);
     const [width, setWidth] = useState(window.innerWidth);
 
     useEffect(() => {
@@ -15,20 +19,8 @@ export function CaseStudySlider() {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
-    const itemsPerView = width < 768 ? 1 : width < 1024 ? 2 : 3;
+    const itemsPerView = width < 768 ? 1.2 : width < 1024 ? 2 : 3;
     const gap = 24;
-
-    const next = () => {
-        if (index < CASE_STUDIES.length - itemsPerView) {
-            setIndex(index + 1);
-        }
-    };
-
-    const prev = () => {
-        if (index > 0) {
-            setIndex(index - 1);
-        }
-    };
 
     return (
         <section className="py-24 overflow-hidden bg-transparent">
@@ -47,34 +39,31 @@ export function CaseStudySlider() {
             <div className="relative max-w-6xl mx-auto px-6">
                 <div className="flex justify-end gap-3 mb-8">
                     <PremiumArrowButton
-                        onClick={prev}
+                        onClick={() => swiperRef.current?.slidePrev()}
                         direction="left"
-                        disabled={index === 0}
+                        disabled={false}
                     />
                     <PremiumArrowButton
-                        onClick={next}
+                        onClick={() => swiperRef.current?.slideNext()}
                         direction="right"
-                        disabled={index >= CASE_STUDIES.length - itemsPerView}
+                        disabled={false}
                     />
                 </div>
 
-                <div className="overflow-visible" ref={containerRef}>
-                    <motion.div
-                        className="flex gap-6 will-change-transform"
-                        animate={{
-                            x: `calc(-${index * (100 / itemsPerView)}% - ${index * (gap / itemsPerView)}px)`
+                <div className="overflow-visible">
+                    <Swiper
+                        onSwiper={(swiper) => {
+                            swiperRef.current = swiper;
                         }}
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                        drag="x"
-                        dragConstraints={{
-                            left: -((CASE_STUDIES.length - itemsPerView) * (100 / itemsPerView) * containerRef.current?.offsetWidth! / 100),
-                            right: 0
+                        modules={[Autoplay, Navigation]}
+                        spaceBetween={gap}
+                        slidesPerView={itemsPerView}
+                        loop={true}
+                        autoplay={{
+                            delay: 4000,
+                            disableOnInteraction: false,
                         }}
-                        onDragEnd={(_, info) => {
-                            const threshold = 50;
-                            if (info.offset.x < -threshold) next();
-                            else if (info.offset.x > threshold) prev();
-                        }}
+                        className="case-study-swiper !overflow-visible"
                     >
                         {CASE_STUDIES.map((study, i) => {
                             const Content = (
@@ -96,7 +85,7 @@ export function CaseStudySlider() {
                                             alt={study.title}
                                             className="w-full h-full object-cover"
                                         />
-                                        <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-500" />
+                                        <div className="absolute inset-0 bg-black/45 group-hover:bg-black/35 transition-colors duration-500" />
                                     </motion.div>
 
                                     <div className="relative z-10 flex flex-col gap-6">
@@ -117,11 +106,10 @@ export function CaseStudySlider() {
                             );
 
                             return (
-                                <div
+                                <SwiperSlide
                                     key={i}
-                                    className="flex-shrink-0"
+                                    className="!h-auto"
                                     style={{
-                                        width: `calc(${100 / itemsPerView}% - ${(gap * (itemsPerView - 1)) / itemsPerView}px)`,
                                         minHeight: '420px'
                                     }}
                                 >
@@ -134,10 +122,10 @@ export function CaseStudySlider() {
                                             {Content}
                                         </div>
                                     )}
-                                </div>
+                                </SwiperSlide>
                             );
                         })}
-                    </motion.div>
+                    </Swiper>
                 </div>
             </div>
         </section>

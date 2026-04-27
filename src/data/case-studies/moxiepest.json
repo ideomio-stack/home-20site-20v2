@@ -23,9 +23,9 @@
     ],
     "quote": "Ideom turned our lead generation into a system that actually scales. The growth became predictable.",
     "carouselImages": [
-      "/case-study/moxie/hero-mockup.png",
-      "/case-study/moxie/results-dashboard.png"
-    ]
+      "/case-study/moxie/screenshot-growth.png"
+    ],
+    "imageFit": "contain"
   },
   "performanceHighlights": {
     "title": "Performance Highlights",
@@ -39,9 +39,26 @@
         "chart": {
           "title": "Revenue Velocity",
           "type": "line",
-          "yAxisLabels": ["$1.2M", "$800K", "$400K", "$0"],
-          "xAxisLabels": ["M0", "M3", "M6", "M9", "M12"],
-          "data": [0, 240000, 580000, 920000, 1200000]
+          "yAxisLabels": [
+            "$1.2M",
+            "$800K",
+            "$400K",
+            "$0"
+          ],
+          "xAxisLabels": [
+            "M0",
+            "M3",
+            "M6",
+            "M9",
+            "M12"
+          ],
+          "data": [
+            0,
+            240000,
+            580000,
+            920000,
+            1200000
+          ]
         }
       },
       {
@@ -52,9 +69,24 @@
         "chart": {
           "title": "Efficiency Gain",
           "type": "bar",
-          "yAxisLabels": ["$120", "$80", "$40", "$0"],
-          "xAxisLabels": ["Q1", "Q2", "Q3", "Q4"],
-          "data": [120, 95, 78, 64]
+          "yAxisLabels": [
+            "$120",
+            "$80",
+            "$40",
+            "$0"
+          ],
+          "xAxisLabels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "data": [
+            120,
+            95,
+            78,
+            64
+          ]
         }
       }
     ]
@@ -80,10 +112,22 @@
     ],
     "backgroundText": "SCALING",
     "steps": [
-      { "label": "PAID MEDIA", "icon": "zap" },
-      { "label": "FUNNELS", "icon": "layout" },
-      { "label": "CRO", "icon": "trendingup" },
-      { "label": "LOCAL SEO", "icon": "globe" }
+      {
+        "label": "PAID MEDIA",
+        "icon": "zap"
+      },
+      {
+        "label": "FUNNELS",
+        "icon": "layout"
+      },
+      {
+        "label": "CRO",
+        "icon": "trendingup"
+      },
+      {
+        "label": "LOCAL SEO",
+        "icon": "globe"
+      }
     ]
   },
   "emailSequence": {
@@ -148,24 +192,67 @@
     "title": "Key Results",
     "subtitle": "12 months. Engineered growth.",
     "results": [
-      { "value": 1200000, "prefix": "$", "label": "Revenue Growth", "desc": "Added revenue generated within the first 12 months." },
-      { "value": 38, "prefix": "-", "suffix": "%", "label": "Lower CPL", "desc": "Reduction in cost per lead through funnel efficiency." },
-      { "value": 44, "prefix": "+", "suffix": "%", "label": "Booking Rate", "desc": "Increase in lead-to-scheduled-service conversion." },
-      { "value": 3.2, "prefix": "+", "suffix": "x", "label": "Efficiency", "desc": "Scaling across regions without loss in performance." }
+      {
+        "value": 1200000,
+        "prefix": "$",
+        "label": "Revenue Growth",
+        "desc": "Added revenue generated within the first 12 months."
+      },
+      {
+        "value": 38,
+        "prefix": "-",
+        "suffix": "%",
+        "label": "Lower CPL",
+        "desc": "Reduction in cost per lead through funnel efficiency."
+      },
+      {
+        "value": 44,
+        "prefix": "+",
+        "suffix": "%",
+        "label": "Booking Rate",
+        "desc": "Increase in lead-to-scheduled-service conversion."
+      },
+      {
+        "value": 3.2,
+        "prefix": "+",
+        "suffix": "x",
+        "label": "Efficiency",
+        "desc": "Scaling across regions without loss in performance."
+      }
     ]
   },
   "servicesProvided": {
     "title": "Services Provided",
     "services": [
-      { "label": "Paid Media Strategy", "icon": "zap" },
-      { "label": "Funnel Engineering", "icon": "layout" },
-      { "label": "Conversion Optimization", "icon": "trendingup" },
-      { "label": "Landing Page Design", "icon": "layout" },
-      { "label": "Local SEO", "icon": "globe" }
+      {
+        "label": "Paid Media Strategy",
+        "icon": "zap"
+      },
+      {
+        "label": "Funnel Engineering",
+        "icon": "layout"
+      },
+      {
+        "label": "Conversion Optimization",
+        "icon": "trendingup"
+      },
+      {
+        "label": "Landing Page Design",
+        "icon": "layout"
+      },
+      {
+        "label": "Local SEO",
+        "icon": "globe"
+      }
     ]
   },
   "brandExperience": [
-    "HOME SERVICES", "PAID MEDIA", "LEAD GEN", "SCALING", "REVENUE", "ACQUISITION"
+    "HOME SERVICES",
+    "PAID MEDIA",
+    "LEAD GEN",
+    "SCALING",
+    "REVENUE",
+    "ACQUISITION"
   ],
   "testimonials": [
     {
@@ -181,6 +268,10 @@
   },
   "footer": {
     "title": "IDEOM.",
-    "columns": ["© 2026 IDEOM", "EST. 2009", "BASED IN CANADA"]
+    "columns": [
+      "© 2026 IDEOM",
+      "EST. 2009",
+      "BASED IN CANADA"
+    ]
   }
 }

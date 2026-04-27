@@ -52,8 +52,15 @@ export default function App() {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4  border-b border-black bg-[#F5F5F5] shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <a href="#" className="text-4xl font-bold tracking-tighter text-black flex items-center leading-none" style={{ fontFamily: "var(--font-circular)" }}>
-            ideom<span className="text-[#1F2F2A] text-[0.92em] translate-y-[14px] leading-none">*</span>
+          <a href="#" className="text-4xl font-bold tracking-tighter text-black flex items-baseline leading-none" style={{ fontFamily: "var(--font-circular)" }}>
+            IDEOM
+            <motion.img
+              src="/asterisk-transparent-black.png"
+              alt="*"
+              className="w-[0.4em] h-[0.4em] ml-[0.05em] flex-shrink-0"
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+            />
           </a>
 
           {/* Desktop Menu */}
@@ -501,8 +508,15 @@ export default function App() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
             <div className="lg:col-span-2">
-              <a href="#" className="text-3xl font-bold tracking-tighter block mb-6 text-black">
-                ideom<span className="text-[#1F2F2A]">.</span>
+              <a href="#" className="text-3xl font-bold tracking-tighter flex items-center leading-none text-black" style={{ fontFamily: "var(--font-circular)" }}>
+                IDEOM
+                <motion.img
+                  src="/asterisk-transparent-black.png"
+                  alt="*"
+                  className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+                />
               </a>
               <p className="text-[#6B6B6B] max-w-sm mb-8">
                 Empowering businesses with innovative digital marketing solutions. Let's create something amazing together.

@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView, useMotionValue, useTransform, animate } from 'motion/react';
-import { 
-  Plus, 
-  ArrowRight, 
+import {
+  Plus,
+  ArrowRight,
   ArrowLeft,
-  Zap, 
-  Layout, 
-  Code, 
-  Globe, 
+  Zap,
+  Layout,
+  Code,
+  Globe,
   Lightbulb,
   TrendingUp,
   Search
@@ -21,7 +21,7 @@ import 'swiper/css/effect-fade';
 
 // --- Shared Components ---
 
-const CountUp = ({ value, prefix = "", suffix = "%", className = "" }: { value: number; prefix?: string; suffix?: string; className?: string }) => {
+const CountUp = ({ value, prefix = "", suffix = "", className = "" }: { value: number; prefix?: string; suffix?: string; className?: string }) => {
   const count = useMotionValue(0);
   const rounded = useTransform(count, (latest) => Math.round(latest).toLocaleString());
   const ref = useRef(null);
@@ -35,15 +35,16 @@ const CountUp = ({ value, prefix = "", suffix = "%", className = "" }: { value: 
   }, [isInView, value, count]);
 
   return (
-    <span ref={ref} className={`font-circular font-bold leading-none ${className}`}>
-      {prefix}<motion.span>{rounded}</motion.span><sup>{suffix}</sup>
+    <span ref={ref} className={`font-circular font-bold leading-none inline-flex items-baseline ${className}`}>
+      {prefix}<motion.span>{rounded}</motion.span>
+      {suffix && <span className="text-[0.5em] font-medium ml-1 opacity-70 translate-y-[-0.2em] self-start">{suffix}</span>}
     </span>
   );
 };
 
 const Marquee = ({ children, reverse = false }: { children: React.ReactNode; reverse?: boolean }) => (
   <div className="flex overflow-hidden whitespace-nowrap py-12 border-y border-black/5 bg-[#F8F8F8]">
-    <motion.div 
+    <motion.div
       initial={{ x: reverse ? "-50%" : 0 }}
       animate={{ x: reverse ? 0 : "-50%" }}
       transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
@@ -98,6 +99,7 @@ export const CaseStudySchema = z.object({
     description: z.array(z.string()).min(1),
     quote: z.string(),
     carouselImages: z.array(z.string()).min(1),
+    imageFit: z.enum(["cover", "contain"]).optional(),
   }),
   performanceHighlights: z.object({
     title: z.string(),
@@ -198,17 +200,17 @@ const generateLinePath = (values: number[], isBar: boolean) => {
   const min = Math.min(...values);
   const range = max - min || 1;
   const normalized = values.map(v => 95 - ((v - min) / range) * 85);
-  
+
   if (isBar) {
     const step = 400 / values.length;
     let path = `M${step / 2},${normalized[0]}`;
     for (let i = 1; i < normalized.length; i++) {
-        const prevX = (i - 1 + 0.5) * step;
-        const currX = (i + 0.5) * step;
-        const prevY = normalized[i - 1];
-        const currY = normalized[i];
-        const midX = (prevX + currX) / 2;
-        path += ` C ${midX},${prevY} ${midX},${currY} ${currX},${currY}`;
+      const prevX = (i - 1 + 0.5) * step;
+      const currX = (i + 0.5) * step;
+      const prevY = normalized[i - 1];
+      const currY = normalized[i];
+      const midX = (prevX + currX) / 2;
+      path += ` C ${midX},${prevY} ${midX},${currY} ${currX},${currY}`;
     }
     return path;
   } else {
@@ -256,7 +258,16 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
     <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-8 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-black/5 md:px-12">
-        <Link to="/" className="text-xl font-bold tracking-tighter">{validData.agencyName}</Link>
+        <Link to="/" className="text-xl font-bold tracking-tighter flex items-center leading-none" style={{ fontFamily: "var(--font-circular)" }}>
+          IDEOM
+          <motion.img
+            src="/asterisk-transparent-black.png"
+            alt="*"
+            className="w-[0.4em] h-[0.4em] ml-[0.05em] flex-shrink-0"
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+          />
+        </Link>
         <div className="flex items-center gap-8">
           <Link to={validData.navigation.backLinkUrl} className="text-xs font-bold uppercase tracking-widest hover:opacity-50 transition-all flex items-center gap-2">
             <ArrowLeft size={14} /> {validData.navigation.backLinkLabel}
@@ -275,9 +286,9 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
           <span style={{ left: "80%" }}></span>
           <span style={{ left: "92%" }}></span>
         </div>
-        
+
         <div className="container mx-auto px-6 relative z-10">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
@@ -286,7 +297,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             {validData.hero.headline.text} <span className="font-serif italic lowercase font-normal text-white/40">{validData.hero.headline.subtext}</span> <CountUp value={validData.hero.headline.number} prefix={validData.hero.headline.prefix} suffix={validData.hero.headline.suffix} />
           </motion.h1>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
@@ -316,7 +327,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
               {validData.background.description.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <div className="border-l-4 border-black pl-8 py-2">
-               <p className="font-serif italic text-2xl text-black">
+              <p className="font-serif italic text-2xl text-black">
                 "{validData.background.quote}"
               </p>
             </div>
@@ -341,7 +352,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                     <img
                       src={imgSrc}
                       alt={`${validData.clientName} feature ${i + 1}`}
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full ${validData.background.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
                     />
                   </div>
                 </SwiperSlide>
@@ -365,48 +376,53 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             const rangeData = maxData - minData || 1;
             const normalizedY = stat.chart.data.map(v => 95 - ((v - minData) / rangeData) * 85);
             const finalY = normalizedY[normalizedY.length - 1];
-            
+
             return (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white border border-black/5 rounded-[3rem] p-12 shadow-sm"
+                className="bg-white border border-black/5 rounded-[3rem] p-12 shadow-sm relative group"
               >
+                {/* Decorative background number */}
+                <div className="absolute top-20 right-20 text-8xl font-bold text-black/[0.04] select-none pointer-events-none blur-[2px] transition-transform group-hover:scale-110 duration-1000">
+                  {stat.prefix}{stat.value.toLocaleString()}{stat.suffix}
+                </div>
+
                 <div className="mb-4">
                   <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} className="text-6xl md:text-7xl lg:text-8xl xl:text-[90px] 2xl:text-[100px] font-bold tracking-tighter" />
                 </div>
                 <p className="text-sm font-bold tracking-[0.2em] text-black/40 uppercase mb-12">{stat.label}</p>
-                
-                <div className="bg-[#F8F8F8] rounded-[2rem] p-10 relative overflow-hidden">
+
+                <div className="bg-[#F8F8F8] rounded-[2rem] p-10 pb-16 relative">
                   <div className="flex justify-between items-center mb-10">
                     <span className="text-[10px] font-bold tracking-widest uppercase text-black/20">{stat.chart.title}</span>
                   </div>
-                  
+
                   <div className="h-48 relative">
                     {/* Y-Axis Labels */}
-                    <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[8px] font-bold text-black/20 py-1">
+                    <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[10px] font-bold text-black/40 py-1 w-12 md:w-16">
                       {stat.chart.yAxisLabels.map((lbl, idx) => (
-                        <span key={idx}>{lbl}</span>
-                      ))}
-                    </div>
-                    
-                    {/* Grid Lines */}
-                    <div className="absolute left-10 md:left-12 right-0 top-0 bottom-0 flex flex-col justify-between py-2">
-                      {stat.chart.yAxisLabels.map((_, idx) => (
-                        <div key={idx} className="w-full h-[1px] bg-black/5"></div>
+                        <span key={idx} className="truncate">{lbl}</span>
                       ))}
                     </div>
 
-                    <div className="absolute left-10 md:left-12 right-0 bottom-0 h-full">
+                    {/* Grid Lines */}
+                    <div className="absolute left-16 md:left-20 right-12 top-0 bottom-0 flex flex-col justify-between py-2">
+                      {stat.chart.yAxisLabels.map((_, idx) => (
+                        <div key={idx} className="w-full h-[1px] bg-black/10"></div>
+                      ))}
+                    </div>
+
+                    <div className="absolute left-16 md:left-20 right-12 bottom-0 h-full">
                       {stat.chart.type === "bar" && (
                         <div className="absolute inset-0 flex items-end gap-1 px-4">
                           {stat.chart.data.map((val, idx) => {
                             const barHeight = ((val - minData) / rangeData) * 85 + 5;
                             return (
-                              <motion.div 
+                              <motion.div
                                 key={idx}
                                 initial={{ height: 0 }}
                                 whileInView={{ height: `${barHeight}%` }}
@@ -419,42 +435,42 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                       )}
 
                       {/* SVG Line Overlay */}
-                      <svg className="absolute inset-0 w-[calc(100%-2rem)] md:w-[calc(100%-2.5rem)] h-full overflow-visible" viewBox="0 0 400 100" preserveAspectRatio="none">
-                        <motion.path 
+                      <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 400 100" preserveAspectRatio="none">
+                        <motion.path
                           initial={{ pathLength: 0 }}
                           whileInView={{ pathLength: 1 }}
                           transition={{ duration: 2, ease: "easeInOut" }}
-                          d={generateLinePath(stat.chart.data, stat.chart.type === "bar")} 
-                          fill="none" 
-                          stroke="black" 
-                          strokeWidth="3" 
+                          d={generateLinePath(stat.chart.data, stat.chart.type === "bar")}
+                          fill="none"
+                          stroke="black"
+                          strokeWidth="3"
                           strokeLinecap="round"
                         />
                       </svg>
                     </div>
 
                     {/* Proportional Indicators */}
-                    <div className="absolute left-10 md:left-12 right-0 bottom-0 w-[calc(100%-2rem)] md:w-[calc(100%-2.5rem)] h-full pointer-events-none">
+                    <div className="absolute left-16 md:left-20 right-12 bottom-0 h-full pointer-events-none">
                       <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 1.5 }}
-                        className="absolute flex flex-col items-center"
-                        style={{ 
-                          left: stat.chart.type === 'bar' ? `calc(100% - ${100 / stat.chart.data.length / 2}%)` : '100%', 
-                          top: `${finalY}%`, 
-                          transform: 'translate(-50%, -50%)' 
+                        style={{
+                          left: stat.chart.type === 'bar' ? `calc(100% - ${100 / stat.chart.data.length / 2}%)` : '100%',
+                          top: `${finalY}%`,
+                          transform: 'translate(-100%, -120%)'
                         }}
+                        className="absolute flex flex-col items-center"
                       >
-                        <div className="mb-1">
-                          <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} className="text-[16px]" />
+                        <div className="mb-1 bg-black text-white px-3 py-1 rounded-full shadow-2xl scale-110">
+                          <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} className="text-[12px] font-bold whitespace-nowrap" />
                         </div>
-                        <div className="w-3 h-3 bg-black border-2 border-white rounded-full shadow-sm" />
+                        <div className="w-2.5 h-2.5 bg-black border-2 border-white rounded-full" />
                       </motion.div>
                     </div>
 
                     {/* X-Axis Labels */}
-                    <div className="absolute left-10 md:left-12 right-0 -bottom-6 flex justify-between text-[8px] font-bold text-black/20">
+                    <div className="absolute left-16 md:left-20 right-12 -bottom-6 flex justify-between text-[10px] font-bold text-black/40">
                       {stat.chart.xAxisLabels.map((lbl, idx) => (
                         <span key={idx}>{lbl}</span>
                       ))}
@@ -468,9 +484,9 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </Section>
 
       {/* --- CHALLENGES --- */}
-      <Section className="bg-[#F8F8F8] py-32 border-y border-black/5">
+      < Section className="bg-[#F8F8F8] py-32 border-y border-black/5" >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -509,7 +525,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </Section>
 
       {/* --- SOLUTIONS --- */}
-      <section className="relative bg-black text-white py-40 overflow-hidden">
+      < section className="relative bg-black text-white py-40 overflow-hidden" >
         <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-x-24 gap-y-12 opacity-[0.08] pointer-events-none select-none">
           {Array.from({ length: 12 }).map((_, i) => (
             <span key={i} className="text-[15rem] font-bold tracking-tight text-white leading-none">{validData.solutions.backgroundText}</span>
@@ -517,8 +533,8 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </div>
         <div className="container mx-auto px-6 relative z-10 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -530,7 +546,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
@@ -543,7 +559,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             >
               <div className="flex flex-wrap items-center justify-center gap-8 w-full max-w-md">
                 {validData.solutions.steps.map((step, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={{
                       hidden: { opacity: 0, scale: 0.8, y: 20 },
@@ -551,7 +567,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                     }}
                     className="w-40 h-40 rounded-full border border-white/10 flex flex-col items-center justify-center p-6 bg-white/5 text-center hover:bg-white/10 transition-colors group relative"
                   >
-                    <motion.div 
+                    <motion.div
                       whileHover={{ scale: 1.1 }}
                       className="w-20 h-20 rounded-full bg-white flex flex-col items-center justify-center text-black font-bold text-[10px] tracking-widest p-2 shadow-2xl"
                     >
@@ -564,96 +580,98 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             </motion.div>
           </div>
         </div>
-      </section>
+      </section >
 
       {/* --- EMAIL SEQUENCE (Optional) --- */}
-      {validData.emailSequence && (
-        <Section className="bg-[#F8F8F8] border-b border-black/5">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="space-y-8"
-            >
-              <h2 className="text-5xl md:text-6xl font-bold tracking-tight uppercase">{validData.emailSequence.title}</h2>
-              <div className="text-lg leading-relaxed text-black/60 font-medium space-y-6">
-                {validData.emailSequence.description.map((p, i) => <p key={i}>{p}</p>)}
-              </div>
-
-              {validData.emailSequence.thoughtProcess && (
-                <div className="mt-8 bg-white border border-black/5 rounded-[2rem] overflow-hidden shadow-sm transition-all duration-300">
-                  <button 
-                    onClick={() => setIsThoughtProcessOpen(!isThoughtProcessOpen)}
-                    className="w-full flex items-center justify-between p-8 text-left hover:bg-black/[0.02] transition-colors focus:outline-none"
-                  >
-                    <span className="text-xl font-bold uppercase tracking-widest">{validData.emailSequence.thoughtProcess.title}</span>
-                    <motion.div
-                      animate={{ rotate: isThoughtProcessOpen ? 45 : 0 }}
-                      className="bg-black/5 rounded-full p-2"
-                    >
-                      <Plus className="w-5 h-5 text-black" />
-                    </motion.div>
-                  </button>
-                  <motion.div 
-                    initial={false}
-                    animate={{ height: isThoughtProcessOpen ? 'auto' : 0, opacity: isThoughtProcessOpen ? 1 : 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-8 pb-8 pt-0 text-lg leading-relaxed text-black/60 font-medium space-y-6">
-                      {validData.emailSequence.thoughtProcess.content.map((p, i) => (
-                        <p key={i} className={p.startsWith('•') ? "pl-4" : ""}>{p}</p>
-                      ))}
-                    </div>
-                  </motion.div>
+      {
+        validData.emailSequence && (
+          <Section className="bg-[#F8F8F8] border-b border-black/5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                className="space-y-8"
+              >
+                <h2 className="text-5xl md:text-6xl font-bold tracking-tight uppercase">{validData.emailSequence.title}</h2>
+                <div className="text-lg leading-relaxed text-black/60 font-medium space-y-6">
+                  {validData.emailSequence.description.map((p, i) => <p key={i}>{p}</p>)}
                 </div>
-              )}
-            </motion.div>
 
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="flex flex-col gap-4"
-            >
-              {validData.emailSequence.emails.map((email, idx) => {
-                const isOpen = openEmailParam === idx;
-                return (
-                  <div key={idx} className="bg-white border border-black/5 rounded-[2rem] overflow-hidden shadow-sm transition-all duration-300">
-                    <button 
-                      onClick={() => setOpenEmailParam(isOpen ? null : idx)}
+                {validData.emailSequence.thoughtProcess && (
+                  <div className="mt-8 bg-white border border-black/5 rounded-[2rem] overflow-hidden shadow-sm transition-all duration-300">
+                    <button
+                      onClick={() => setIsThoughtProcessOpen(!isThoughtProcessOpen)}
                       className="w-full flex items-center justify-between p-8 text-left hover:bg-black/[0.02] transition-colors focus:outline-none"
                     >
-                      <span className="text-xl font-bold uppercase tracking-widest">{email.label}</span>
+                      <span className="text-xl font-bold uppercase tracking-widest">{validData.emailSequence.thoughtProcess.title}</span>
                       <motion.div
-                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        animate={{ rotate: isThoughtProcessOpen ? 45 : 0 }}
                         className="bg-black/5 rounded-full p-2"
                       >
                         <Plus className="w-5 h-5 text-black" />
                       </motion.div>
                     </button>
-                    
-                    <motion.div 
+                    <motion.div
                       initial={false}
-                      animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                      animate={{ height: isThoughtProcessOpen ? 'auto' : 0, opacity: isThoughtProcessOpen ? 1 : 0 }}
                       className="overflow-hidden"
                     >
-                      <div className="px-8 pb-8 pt-0 space-y-4 text-black/60 font-medium leading-relaxed">
-                        {email.explanation.map((p, pIdx) => <p key={pIdx}>{p}</p>)}
-                        {email.images && email.images.map((img, imgIdx) => (
-                          <div key={imgIdx} className="mt-8 rounded-2xl overflow-hidden border border-black/5 bg-[#F8F8F8] flex justify-center">
-                            <img src={img} alt={`${email.label} part ${imgIdx + 1}`} className="w-full max-w-full h-auto object-cover" />
-                          </div>
+                      <div className="px-8 pb-8 pt-0 text-lg leading-relaxed text-black/60 font-medium space-y-6">
+                        {validData.emailSequence.thoughtProcess.content.map((p, i) => (
+                          <p key={i} className={p.startsWith('•') ? "pl-4" : ""}>{p}</p>
                         ))}
                       </div>
                     </motion.div>
                   </div>
-                )
-              })}
-            </motion.div>
-          </div>
-        </Section>
-      )}
+                )}
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                className="flex flex-col gap-4"
+              >
+                {validData.emailSequence.emails.map((email, idx) => {
+                  const isOpen = openEmailParam === idx;
+                  return (
+                    <div key={idx} className="bg-white border border-black/5 rounded-[2rem] overflow-hidden shadow-sm transition-all duration-300">
+                      <button
+                        onClick={() => setOpenEmailParam(isOpen ? null : idx)}
+                        className="w-full flex items-center justify-between p-8 text-left hover:bg-black/[0.02] transition-colors focus:outline-none"
+                      >
+                        <span className="text-xl font-bold uppercase tracking-widest">{email.label}</span>
+                        <motion.div
+                          animate={{ rotate: isOpen ? 45 : 0 }}
+                          className="bg-black/5 rounded-full p-2"
+                        >
+                          <Plus className="w-5 h-5 text-black" />
+                        </motion.div>
+                      </button>
+
+                      <motion.div
+                        initial={false}
+                        animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-8 pb-8 pt-0 space-y-4 text-black/60 font-medium leading-relaxed">
+                          {email.explanation.map((p, pIdx) => <p key={pIdx}>{p}</p>)}
+                          {email.images && email.images.map((img, imgIdx) => (
+                            <div key={imgIdx} className="mt-8 rounded-2xl overflow-hidden border border-black/5 bg-[#F8F8F8] flex justify-center">
+                              <img src={img} alt={`${email.label} part ${imgIdx + 1}`} className="w-full max-w-full h-auto object-cover" />
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    </div>
+                  )
+                })}
+              </motion.div>
+            </div>
+          </Section>
+        )
+      }
 
       {/* --- KEY RESULTS --- */}
       <Section className="relative bg-white pt-32 pb-32">
@@ -664,13 +682,18 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {validData.keyResults.results.map((r, i) => (
-            <motion.div 
+            <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              className="bg-[#F8F8F8] border border-black/5 rounded-[2rem] p-10 shadow-sm hover:shadow-xl transition-all duration-500"
+              className="bg-[#F8F8F8] border border-black/5 rounded-[2rem] p-10 shadow-sm hover:shadow-xl transition-all duration-500 relative group"
             >
+              {/* Decorative background number */}
+              <div className="absolute bottom-12 left-12 text-8xl font-bold text-black/[0.04] select-none pointer-events-none blur-[1.5px] transition-transform group-hover:scale-110 duration-1000">
+                {r.prefix}{r.value.toLocaleString()}{r.suffix}
+              </div>
+
               <div className="text-4xl md:text-5xl md:mb-8 font-bold mb-6 tracking-normal">
                 <CountUp value={r.value} prefix={r.prefix} suffix={r.suffix} />
               </div>
@@ -711,10 +734,10 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       <Section className="bg-white">
         <div className="bg-black rounded-[4rem] overflow-hidden relative min-h-[500px] flex items-center">
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10"></div>
-          
+
           <div className="relative z-20 p-20 md:p-32 max-w-4xl text-white">
             <div className="text-[10px] font-bold tracking-[0.5em] text-white/30 mb-16 uppercase">{validData.testimonials[activeTestimonial].clientVisionText || "Client Vision"}</div>
-            <motion.blockquote 
+            <motion.blockquote
               key={activeTestimonial}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -728,10 +751,10 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                 {validData.testimonials[activeTestimonial].authorRole}
               </p>
             </div>
-            
+
             <div className="flex gap-4 mt-16">
               {validData.testimonials.map((_, i) => (
-                <button 
+                <button
                   key={i}
                   onClick={() => setActiveTestimonial(i)}
                   className={`h-1 transition-all duration-700 ${activeTestimonial === i ? 'bg-white w-12' : 'bg-white/20 w-8'}`}
@@ -754,8 +777,8 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             <h2 className="text-7xl md:text-[10rem] font-bold tracking-tight mb-16 uppercase leading-none">
               {validData.cta.title}
             </h2>
-            <Link 
-              to={validData.cta.buttonUrl} 
+            <Link
+              to={validData.cta.buttonUrl}
               className="inline-flex items-center gap-8 bg-white text-black px-20 py-10 rounded-full font-bold uppercase tracking-[0.4em] text-xs hover:bg-neutral-200 transition-all shadow-2xl group"
             >
               {validData.cta.buttonText} <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
@@ -765,14 +788,23 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </section>
 
       {/* --- FOOTER --- */}
-      <footer className="py-24 bg-white border-t border-black/5 text-center">
-        <div className="text-5xl font-bold tracking-tighter mb-12 uppercase">{validData.footer.title}</div>
+      <footer className="py-24 bg-white border-t border-black/5 text-center flex flex-col items-center">
+        <div className="text-5xl font-bold tracking-tighter mb-12 uppercase flex items-center justify-center leading-none">
+          IDEOM
+          <motion.img
+            src="/asterisk-transparent-black.png"
+            alt="*"
+            className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+          />
+        </div>
         <div className="flex flex-wrap justify-center gap-x-16 gap-y-6 text-[10px] font-bold uppercase tracking-[0.5em] text-black/20">
           {validData.footer.columns.map((col, idx) => (
             <span key={idx}>{col}</span>
           ))}
         </div>
       </footer>
-    </div>
+    </div >
   );
 }

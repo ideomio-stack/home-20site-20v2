@@ -23,7 +23,7 @@ export const LOGOS: LogoEntry[] = [
 
 export const LOGOS_TRIPLED = [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS];
 
-export const HEADLINE_WORDS = ["Gain traction.", "Get sales.", "Grow your business."];
+export const HEADLINE_WORDS = ["Gain traction", "Get sales", "Grow your business"];
 
 export const SCROLL_TICKER_WORDS = [
   "growth",
@@ -59,6 +59,17 @@ export const CAMPAIGNS = [
   { src: "/campaigns/emails/email_20.png", alt: "Marketing email screenshot" },
   { src: "/campaigns/emails/email_21.png", alt: "Branded email screenshot" },
   { src: "/campaigns/emails/email_22.png", alt: "Promotional campaign screenshot" },
+];
+
+/** Brand hover showcase — proweb-style typographic list with cursor-following images */
+export const BRAND_SHOWCASE = [
+  { name: "Mutimer", category: "Email Strategy", images: ["/campaigns/emails/email_01.webp", "/campaigns/emails/email_02.webp", "/campaigns/emails/email_03.webp"] },
+  { name: "Signet Sunday", category: "Launch Campaign", images: ["/campaigns/emails/email_04.webp", "/campaigns/emails/email_05.webp", "/campaigns/emails/email_06.webp"] },
+  { name: "Scotland Titles", category: "Paid Media", images: ["/campaigns/emails/email_07.webp", "/campaigns/emails/email_08.webp", "/campaigns/emails/email_09.webp"] },
+  { name: "Moxie Pest", category: "Lead Acquisition", images: ["/campaigns/emails/email_10.webp", "/campaigns/emails/email_11.webp", "/campaigns/emails/email_12.webp"] },
+  { name: "SIDIA", category: "Email Lifecycle", images: ["/campaigns/emails/email_13.webp", "/campaigns/emails/email_14.webp", "/campaigns/emails/email_15.webp"] },
+  { name: "Norlha", category: "Retention Flow", images: ["/campaigns/emails/email_16.png", "/campaigns/emails/email_17.png", "/campaigns/emails/email_18.png"] },
+  { name: "Sultan Athletic", category: "Engagement", images: ["/campaigns/emails/email_19.png", "/campaigns/emails/email_20.png", "/campaigns/emails/email_21.png"] },
 ];
 
 export const TRAIL_IMAGES = [
@@ -105,7 +116,7 @@ export const CASE_STUDIES = [
     subtitle: "$887K Added Revenue in 3 Quarters",
     description: "Rebuilding the acquisition and conversion engine for Scotland Titles, scaling their performance to $887K in growth while lifting ROAS by 73%.",
     href: "/case-study/scotlandtitles",
-    image: "/case-study/scotlandtitles/hero.png",
+    image: "/case-study/scotlandtitles/edinburgh-castle.png",
     metric: "$887K",
     metricLabel: "Growth in 3 Quarters",
     category: "Ecommerce / Gifting",
@@ -126,12 +137,10 @@ export const CASE_STUDIES = [
   {
     id: 3,
     title: "Rent Buy It",
-    subtitle: "$640K Projected Growth in 9 Months",
-    description: "Successfully scaled Rent Buy It’s revenue by $640K while implementing a qualification system that reduced lead costs by 42% and increased volume 10x.",
+    subtitle: "$640K Growth in 9 Months",
+    description: "Successfully scaled Rent Buy It's revenue by $640K while implementing a qualification system that reduced lead costs by 42% and increased volume 10x.",
     href: "/case-study/rentbuyit",
-    image: "/case-study/rentbuyit/hero-triton.png",
-    imageFit: "contain" as const,
-    imageBg: "#ffffff",
+    image: "/case-study/rent-buy-it-cover.jpg",
     metric: "$640K",
     metricLabel: "Growth in 9 Months",
     category: "Auto / Car Rental",

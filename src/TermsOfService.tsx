@@ -2,28 +2,22 @@ import { motion } from 'motion/react';
 import { X, Menu } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Aperiod } from './components/Aperiod';
 
 export default function TermsOfService() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen font-sans">
+    <div className="min-h-screen">
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4 border-b border-black bg-[#F5F5F5] shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link
             to="/"
-            className="text-4xl font-bold tracking-tighter text-black flex items-center leading-none"
-            style={{ fontFamily: "var(--font-circular)" }}
+            className="text-4xl font-bold tracking-tighter text-black flex items-end leading-none"
           >
             IDEOM
-            <motion.img
-              src="/asterisk-transparent-black.png"
-              alt="*"
-              className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-            />
+            <Aperiod color="black" size="0.2em" />
           </Link>
 
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[#6B6B6B]">
@@ -41,7 +35,7 @@ export default function TermsOfService() {
               className="inline-flex items-center gap-4 bg-[#eaeaea] p-[12px] px-[18px] rounded-[20px] border border-black/10 group cursor-pointer transition-all duration-300 scale-90 origin-left"
             >
               <div className="w-12 h-12 rounded-[14px] flex items-center justify-center bg-white shadow-sm overflow-hidden">
-                <span className="text-4xl font-bold leading-none select-none text-[#1F2F2A]" style={{ marginTop: '0.22em' }}>*</span>
+                <span className="text-4xl font-bold leading-none select-none text-[#1F2F2A] mt-[0.22em]">*</span>
               </div>
               <span className="text-[20px] font-medium tracking-tight text-black whitespace-nowrap pr-2">Let's Collaborate</span>
             </Link>
@@ -81,7 +75,7 @@ export default function TermsOfService() {
               Legal
             </div>
             <h1 className="text-5xl md:text-7xl font-medium tracking-tight mb-4 text-black">
-              Terms of <span className="font-serif italic text-[#6B6B6B]">Service</span>
+              Terms of <span className="italic text-[#6B6B6B]">Service</span>
             </h1>
             <p className="text-[#6B6B6B] text-sm font-medium">Last updated: March 31, 2026</p>
           </div>
@@ -98,7 +92,7 @@ export default function TermsOfService() {
             {/* Section 1 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">01</span>
+                <span className="text-6xl italic text-black/10">01</span>
                 <h2 className="text-2xl font-medium text-black">Acceptance of Terms</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -109,7 +103,7 @@ export default function TermsOfService() {
             {/* Section 2 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">02</span>
+                <span className="text-6xl italic text-black/10">02</span>
                 <h2 className="text-2xl font-medium text-black">Description of Services</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -120,7 +114,7 @@ export default function TermsOfService() {
             {/* Section 3 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">03</span>
+                <span className="text-6xl italic text-black/10">03</span>
                 <h2 className="text-2xl font-medium text-black">Use of Website</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -131,7 +125,7 @@ export default function TermsOfService() {
             {/* Section 4 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">04</span>
+                <span className="text-6xl italic text-black/10">04</span>
                 <h2 className="text-2xl font-medium text-black">Intellectual Property</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -142,7 +136,7 @@ export default function TermsOfService() {
             {/* Section 5 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">05</span>
+                <span className="text-6xl italic text-black/10">05</span>
                 <h2 className="text-2xl font-medium text-black">Client Agreements</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -153,7 +147,7 @@ export default function TermsOfService() {
             {/* Section 6 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">06</span>
+                <span className="text-6xl italic text-black/10">06</span>
                 <h2 className="text-2xl font-medium text-black">Limitation of Liability</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -164,7 +158,7 @@ export default function TermsOfService() {
             {/* Section 7 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">07</span>
+                <span className="text-6xl italic text-black/10">07</span>
                 <h2 className="text-2xl font-medium text-black">Payment & Refunds</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -175,7 +169,7 @@ export default function TermsOfService() {
             {/* Section 8 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">08</span>
+                <span className="text-6xl italic text-black/10">08</span>
                 <h2 className="text-2xl font-medium text-black">Termination</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -186,7 +180,7 @@ export default function TermsOfService() {
             {/* Section 9 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">09</span>
+                <span className="text-6xl italic text-black/10">09</span>
                 <h2 className="text-2xl font-medium text-black">Governing Law</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -197,7 +191,7 @@ export default function TermsOfService() {
             {/* Section 10 */}
             <section className="border-t border-black/10 pt-8">
               <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-6xl font-serif italic text-black/10">10</span>
+                <span className="text-6xl italic text-black/10">10</span>
                 <h2 className="text-2xl font-medium text-black">Contact</h2>
               </div>
               <p className="text-[#6B6B6B] leading-relaxed">
@@ -214,15 +208,9 @@ export default function TermsOfService() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
             <div className="lg:col-span-2">
-              <Link to="/" className="text-3xl font-bold tracking-tighter flex items-center leading-none mb-6 text-black" style={{ fontFamily: "var(--font-circular)" }}>
+              <Link to="/" className="text-3xl font-bold tracking-tighter flex items-end leading-none mb-6 text-black">
                 IDEOM
-                <motion.img
-                  src="/asterisk-transparent-black.png"
-                  alt="*"
-                  className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-                />
+                <Aperiod color="black" size="0.2em" />
               </Link>
               <p className="text-[#6B6B6B] max-w-sm mb-8">
                 Empowering businesses with innovative digital marketing solutions. Let's create something amazing together.

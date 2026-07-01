@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useInView, useMotionValue, useTransform, animate } from 'motion/react';
+import { motion, AnimatePresence, useInView, useMotionValue, useTransform, animate } from 'motion/react';
 import {
   Plus,
   ArrowRight,
@@ -13,6 +13,7 @@ import {
   Search
 } from "lucide-react";
 import { Link } from 'react-router-dom';
+import { Aperiod } from './Aperiod';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade } from 'swiper/modules';
 import { z } from 'zod';
@@ -35,7 +36,7 @@ const CountUp = ({ value, prefix = "", suffix = "", className = "" }: { value: n
   }, [isInView, value, count]);
 
   return (
-    <span ref={ref} className={`font-circular font-bold leading-none inline-flex items-baseline ${className}`}>
+    <span ref={ref} className={`font-bold leading-none inline-flex items-baseline ${className}`}>
       {prefix}<motion.span>{rounded}</motion.span>
       {suffix && <span className="text-[0.5em] font-medium ml-1 opacity-70 translate-y-[-0.2em] self-start">{suffix}</span>}
     </span>
@@ -232,6 +233,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [openEmailParam, setOpenEmailParam] = useState<number | null>(null);
   const [isThoughtProcessOpen, setIsThoughtProcessOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Zod Validation
   const validationResult = CaseStudySchema.safeParse(data);
@@ -255,36 +257,80 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
   const validData = validationResult.data;
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-8 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-black/5 md:px-12">
-        <Link to="/" className="text-xl font-bold tracking-tighter flex items-center leading-none" style={{ fontFamily: "var(--font-circular)" }}>
+      <nav className="fixed top-0 left-0 right-0 z-[100] px-6 py-8 md:px-12 flex justify-between items-center bg-transparent mix-blend-difference text-white">
+        <Link to="/" className="text-3xl font-bold tracking-tighter flex items-end leading-none">
           IDEOM
-          <motion.img
-            src="/asterisk-transparent-black.png"
-            alt="*"
-            className="w-[0.4em] h-[0.4em] ml-[0.05em] flex-shrink-0"
-            animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-          />
+          <Aperiod color="white" size="0.4em" />
         </Link>
-        <div className="flex items-center gap-8">
-          <Link to={validData.navigation.backLinkUrl} className="text-xs font-bold uppercase tracking-widest hover:opacity-50 transition-all flex items-center gap-2">
-            <ArrowLeft size={14} /> {validData.navigation.backLinkLabel}
-          </Link>
-        </div>
+
+        {/* Minimalist Menu Button */}
+        <button
+          className="text-xs font-bold uppercase tracking-[0.4em] hover:opacity-50 transition-opacity"
+          onClick={() => setIsMenuOpen(true)}
+        >
+          (MENU)
+        </button>
       </nav>
+
+      {/* Fullscreen Menu Overlay - Proweb Inspired */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] bg-black text-white flex flex-col"
+          >
+            <div className="flex justify-between items-center p-12">
+              <span className="text-3xl font-bold tracking-tighter flex items-end leading-none">
+                IDEOM
+                <Aperiod color="white" size="1rem" className="mb-1" />
+              </span>
+              <button
+                onClick={() => setIsMenuOpen(false)}
+                className="text-xs font-bold uppercase tracking-[0.4em] hover:opacity-50 transition-opacity"
+              >
+                (CLOSE)
+              </button>
+            </div>
+
+            <div className="flex flex-col items-center justify-center flex-grow">
+              {['WORK', 'SERVICES', 'ABOUT', 'CONTACT'].map((item, i) => (
+                <motion.div
+                  key={item}
+                  initial={{ y: 100, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Link
+                    to={item === 'WORK' ? '/work' : '/'}
+                    className="text-7xl md:text-[min(10vw,150px)] font-bold tracking-tighter uppercase leading-[0.9] hover:italic transition-all duration-500"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item}
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="p-12 flex justify-between items-end border-t border-white/10 text-[10px] font-bold uppercase tracking-[0.4em] text-white/40">
+              <div className="flex gap-12">
+                <a href="https://www.linkedin.com/company/just-an-ideom" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LINKEDIN</a>
+              </div>
+              <p>© 2026 IDEOM STUDIO</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* --- HERO --- */}
       <header className="relative overflow-hidden bg-black text-white pt-56 pb-32 text-center">
         <div className="stripes pointer-events-none opacity-20">
-          <span style={{ left: "8%" }}></span>
-          <span style={{ left: "18%" }}></span>
-          <span style={{ left: "35%" }}></span>
-          <span style={{ left: "52%" }}></span>
-          <span style={{ left: "67%" }}></span>
-          <span style={{ left: "80%" }}></span>
-          <span style={{ left: "92%" }}></span>
+          {[8, 18, 35, 52, 67, 80, 92].map((left) => (
+            <span key={left} className={`dynamic-left left-${left}`}></span>
+          ))}
         </div>
 
         <div className="container mx-auto px-6 relative z-10">
@@ -292,9 +338,9 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-7xl md:text-[10rem] font-bold max-w-6xl mx-auto mb-10 tracking-tight leading-[0.85] uppercase"
+            className="text-7xl md:text-[10rem] font-bold max-w-6xl mx-auto mb-10 tracking-tighter leading-[0.85] uppercase"
           >
-            {validData.hero.headline.text} <span className="font-serif italic lowercase font-normal text-white/40">{validData.hero.headline.subtext}</span> <CountUp value={validData.hero.headline.number} prefix={validData.hero.headline.prefix} suffix={validData.hero.headline.suffix} />
+            {validData.hero.headline.text} <span className="italic lowercase font-normal text-white/40">{validData.hero.headline.subtext}</span> <CountUp value={validData.hero.headline.number} prefix={validData.hero.headline.prefix} suffix={validData.hero.headline.suffix} />
           </motion.h1>
 
           <motion.div
@@ -322,12 +368,12 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             viewport={{ once: true, amount: 0.3 }}
             className="space-y-8"
           >
-            <h2 className="text-5xl font-bold tracking-tight uppercase">{validData.background.title}</h2>
+            <h2 className="text-5xl font-bold tracking-tighter uppercase">{validData.background.title}</h2>
             <div className="text-lg leading-relaxed text-black/60 font-medium space-y-6">
               {validData.background.description.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <div className="border-l-4 border-black pl-8 py-2">
-              <p className="font-serif italic text-2xl text-black">
+              <p className="italic text-2xl text-black">
                 "{validData.background.quote}"
               </p>
             </div>
@@ -365,8 +411,8 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       {/* --- PERFORMANCE HIGHLIGHTS --- */}
       <Section className="bg-white">
         <div className="flex flex-col items-center mb-24">
-          <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-center mb-4 uppercase">{validData.performanceHighlights.title}</h2>
-          <p className="font-serif italic text-xl text-black/40">{validData.performanceHighlights.subtitle}</p>
+          <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-center mb-4 uppercase">{validData.performanceHighlights.title}</h2>
+          <p className="italic text-xl text-black/40">{validData.performanceHighlights.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -492,7 +538,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             viewport={{ once: true, amount: 0.3 }}
             className="space-y-8 lg:order-1 order-2"
           >
-            <h2 className="text-5xl md:text-6xl font-bold tracking-tight uppercase">{validData.challenges.title}</h2>
+            <h2 className="text-5xl md:text-6xl font-bold tracking-tighter uppercase">{validData.challenges.title}</h2>
             <div className="text-lg leading-relaxed text-black/60 font-medium space-y-6">
               {validData.challenges.description.map((p, i) => <p key={i}>{p}</p>)}
             </div>
@@ -540,7 +586,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
               viewport={{ once: true, amount: 0.3 }}
               className="space-y-8"
             >
-              <h2 className="text-5xl md:text-6xl font-bold tracking-tight uppercase">{validData.solutions.title}</h2>
+              <h2 className="text-5xl md:text-6xl font-bold tracking-tighter uppercase">{validData.solutions.title}</h2>
               <div className="text-lg leading-relaxed text-white/60 font-medium space-y-6">
                 {validData.solutions.description.map((p, i) => <p key={i}>{p}</p>)}
               </div>
@@ -676,8 +722,8 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       {/* --- KEY RESULTS --- */}
       <Section className="relative bg-white pt-32 pb-32">
         <div className="max-w-3xl mx-auto text-center relative z-10 mb-24">
-          <h2 className="text-6xl font-bold tracking-tight mb-6 uppercase">{validData.keyResults.title}</h2>
-          <p className="font-serif italic text-xl text-black/40">{validData.keyResults.subtitle}</p>
+          <h2 className="text-6xl font-bold tracking-tighter mb-6 uppercase">{validData.keyResults.title}</h2>
+          <p className="italic text-xl text-black/40">{validData.keyResults.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -741,7 +787,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
               key={activeTestimonial}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="text-4xl md:text-5xl font-medium leading-[1.1] tracking-tight mb-16 text-white/90 italic font-serif"
+              className="text-4xl md:text-5xl font-medium leading-[1.1] tracking-tight mb-16 text-white/90 italic"
             >
               "{validData.testimonials[activeTestimonial].quote}"
             </motion.blockquote>
@@ -757,6 +803,8 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                 <button
                   key={i}
                   onClick={() => setActiveTestimonial(i)}
+                  title={`View testimonial ${i + 1}`}
+                  aria-label={`View testimonial ${i + 1}`}
                   className={`h-1 transition-all duration-700 ${activeTestimonial === i ? 'bg-white w-12' : 'bg-white/20 w-8'}`}
                 />
               ))}
@@ -774,7 +822,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
           >
-            <h2 className="text-7xl md:text-[10rem] font-bold tracking-tight mb-16 uppercase leading-none">
+            <h2 className="text-7xl md:text-[10rem] font-bold tracking-tighter mb-16 uppercase leading-none">
               {validData.cta.title}
             </h2>
             <Link
@@ -789,15 +837,9 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
       {/* --- FOOTER --- */}
       <footer className="py-24 bg-white border-t border-black/5 text-center flex flex-col items-center">
-        <div className="text-5xl font-bold tracking-tighter mb-12 uppercase flex items-center justify-center leading-none">
+        <div className="text-5xl font-bold tracking-tighter mb-12 uppercase flex items-end justify-center leading-none">
           IDEOM
-          <motion.img
-            src="/asterisk-transparent-black.png"
-            alt="*"
-            className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
-            animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-          />
+          <Aperiod color="black" size="0.2em" />
         </div>
         <div className="flex flex-wrap justify-center gap-x-16 gap-y-6 text-[10px] font-bold uppercase tracking-[0.5em] text-black/20">
           {validData.footer.columns.map((col, idx) => (

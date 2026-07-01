@@ -1,133 +1,274 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import type { Swiper as SwiperClass } from 'swiper';
-import { Autoplay, Navigation } from 'swiper/modules';
 import { CASE_STUDIES } from '../data/siteData';
-import { PremiumArrowButton } from './PremiumArrowButton';
-import 'swiper/css';
-import 'swiper/css/navigation';
 
+// No image overrides needed — siteData.ts has correct images
+
+/**
+ * CaseStudySlider — proweb editorial card style:
+ * - Full-bleed images, sharp corners
+ * - 4px border dividers
+ * - Metric number overlay (proweb italic stat style)
+ * - Hover: full-colour reveal from monochrome treatment
+ * - Tags in pw-label style
+ */
 export function CaseStudySlider() {
-    const swiperRef = useRef<SwiperClass | null>(null);
-    const [width, setWidth] = useState(window.innerWidth);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [width, setWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
 
-    useEffect(() => {
-        const handleResize = () => setWidth(window.innerWidth);
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
+  useEffect(() => {
+    const handleResize = () => setWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
-    const itemsPerView = width < 768 ? 1.2 : width < 1024 ? 2 : 3;
-    const gap = 24;
+  // Auto-advance
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIdx(i => (i + 1) % CASE_STUDIES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
-    return (
-        <section className="py-24 overflow-hidden bg-transparent">
-            <div className="max-w-6xl mx-auto px-6 mb-16">
-                <span className="text-xs font-bold tracking-[0.2em] text-white/50 uppercase mb-4 block">
-                    PROVEN AT SCALE
-                </span>
-                <h2 className="text-5xl md:text-6xl font-medium text-white leading-[1.05] mb-8">
-                    Retention Wins<br />Across Industries
-                </h2>
-                <p className="text-lg text-white/60 max-w-xl font-medium">
-                    We are committed to your growth and always want to get the most out of the email channel.
-                </p>
+  const featured = CASE_STUDIES[activeIdx];
+  const featuredImg = featured.image;
+
+  return (
+    <section className="py-0 overflow-hidden bg-transparent">
+      <div
+        className="max-w-6xl mx-auto"
+        style={{
+          paddingLeft: 'clamp(20px, 4vw, 60px)',
+          paddingRight: 'clamp(20px, 4vw, 60px)',
+          paddingTop: 'clamp(40px, 5vw, 80px)',
+          paddingBottom: 'clamp(40px, 5vw, 80px)',
+        }}
+      >
+        {/* Section header */}
+        <div
+          className="flex items-end justify-between pb-6 mb-0"
+          style={{ borderBottom: '1px solid rgba(255,255,255,0.12)' }}
+        >
+          <div>
+            <span className="pw-label" style={{ color: 'rgba(255,255,255,0.35)', display: 'block', marginBottom: 12 }}>
+              PROVEN AT SCALE
+            </span>
+            <h2
+              style={{
+                fontFamily: 'var(--main-title-fam)',
+                fontWeight: 900,
+                fontSize: 'clamp(32px, 5vw, 80px)',
+                lineHeight: 0.95,
+                letterSpacing: '-0.04em',
+                color: 'var(--main-white)',
+                margin: 0,
+              }}
+            >
+              Results<br />
+              <em style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.3)' }}>that compound.</em>
+            </h2>
+          </div>
+          {/* Dot nav */}
+          <div className="flex gap-3 pb-2">
+            {CASE_STUDIES.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveIdx(i)}
+                aria-label={`Case study ${i + 1}`}
+                style={{
+                  width: i === activeIdx ? 28 : 8,
+                  height: 8,
+                  background: i === activeIdx ? 'var(--main-white)' : 'rgba(255,255,255,0.2)',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'all 0.6s cubic-bezier(0.5, 1, 0.89, 1)',
+                  padding: 0,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Featured large card */}
+        <div
+          className="grid grid-cols-1 lg:grid-cols-2"
+          style={{ borderBottom: '1px solid rgba(255,255,255,0.12)' }}
+        >
+          {/* Image */}
+          <motion.div
+            key={`img-${activeIdx}`}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.5, 1, 0.89, 1] }}
+            className="relative overflow-hidden"
+            style={{ aspectRatio: width < 1024 ? '16/9' : (featured.id === 3 ? '16/10' : '4/3') }}
+          >
+            <img
+              src={featuredImg}
+              alt={featured.title}
+              className="w-full h-full"
+              style={{
+                objectFit: 'cover',
+                objectPosition: 'center',
+                background: '#111',
+              }}
+            />
+            {/* Metric overlay */}
+            <div
+              className="absolute bottom-0 left-0 right-0 flex items-end justify-between"
+              style={{ padding: 'clamp(16px, 3%, 32px)', background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)' }}
+            >
+              <span
+                className="pw-italic"
+                style={{
+                  fontFamily: 'var(--main-title-fam)',
+                  fontWeight: 900,
+                  fontSize: 'clamp(40px, 6vw, 100px)',
+                  lineHeight: 0.9,
+                  letterSpacing: '-0.04em',
+                  color: 'var(--main-white)',
+                }}
+              >
+                {featured.metric}
+              </span>
+              <span className="pw-label" style={{ color: 'rgba(255,255,255,0.6)' }}>{featured.metricLabel}</span>
+            </div>
+          </motion.div>
+
+          {/* Copy */}
+          <motion.div
+            key={`copy-${activeIdx}`}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: [0.5, 1, 0.89, 1], delay: 0.1 }}
+            className="flex flex-col justify-between"
+            style={{
+              padding: 'clamp(24px, 4%, 48px)',
+              borderLeft: width >= 1024 ? '1px solid rgba(255,255,255,0.12)' : 'none',
+              borderTop: width < 1024 ? '1px solid rgba(255,255,255,0.12)' : 'none',
+            }}
+          >
+            <div>
+              <div className="flex items-center gap-4 mb-6">
+                <span className="pw-label" style={{ color: 'rgba(255,255,255,0.3)' }}>{featured.category}</span>
+                <span style={{ color: 'rgba(255,255,255,0.1)' }}>—</span>
+                <span className="pw-label" style={{ color: 'rgba(255,255,255,0.3)' }}>{featured.tags.split('•')[0].trim()}</span>
+              </div>
+
+              <h3
+                style={{
+                  fontFamily: 'var(--main-title-fam)',
+                  fontWeight: 700,
+                  fontSize: 'clamp(22px, 2.5vw, 40px)',
+                  lineHeight: 1.1,
+                  letterSpacing: '-0.04em',
+                  color: 'var(--main-white)',
+                  marginBottom: 'clamp(16px, 3%, 28px)',
+                }}
+              >
+                {featured.subtitle}
+              </h3>
+
+              <p style={{ fontSize: 'clamp(14px, 1.5vw, 18px)', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6 }}>
+                {featured.description}
+              </p>
             </div>
 
-            <div className="relative max-w-6xl mx-auto px-6">
-                <div className="flex justify-end gap-3 mb-8">
-                    <PremiumArrowButton
-                        onClick={() => swiperRef.current?.slidePrev()}
-                        direction="left"
-                        disabled={false}
-                    />
-                    <PremiumArrowButton
-                        onClick={() => swiperRef.current?.slideNext()}
-                        direction="right"
-                        disabled={false}
-                    />
-                </div>
-
-                <div className="overflow-visible">
-                    <Swiper
-                        onSwiper={(swiper) => {
-                            swiperRef.current = swiper;
-                        }}
-                        modules={[Autoplay, Navigation]}
-                        spaceBetween={gap}
-                        slidesPerView={itemsPerView}
-                        loop={true}
-                        autoplay={{
-                            delay: 4000,
-                            disableOnInteraction: false,
-                        }}
-                        className="case-study-swiper !overflow-visible"
-                    >
-                        {CASE_STUDIES.map((study, i) => {
-                            const Content = (
-                                <motion.div
-                                    className="relative flex-shrink-0 bg-white/5 border border-white/10 rounded-[32px] p-10 flex flex-col justify-between cursor-pointer transition-all duration-300 group select-none h-full overflow-hidden"
-                                    whileHover={{
-                                        scale: 1.03,
-                                        boxShadow: "0 20px 40px rgba(0,0,0,0.05)",
-                                        borderColor: "rgba(255,255,255,0.2)"
-                                    }}
-                                >
-                                    <motion.div
-                                        className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out"
-                                        initial={{ scale: 1.15 }}
-                                        whileHover={{ scale: 1 }}
-                                    >
-                                        <img
-                                            src={study.image}
-                                            alt={study.title}
-                                            className="w-full h-full object-cover"
-                                        />
-                                        <div className="absolute inset-0 bg-black/45 group-hover:bg-black/35 transition-colors duration-500" />
-                                    </motion.div>
-
-                                    <div className="relative z-10 flex flex-col gap-6">
-                                        <div className="flex items-center gap-3">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                                            <span className="text-sm font-bold tracking-tight text-white/80">
-                                                {study.title}
-                                            </span>
-                                        </div>
-                                        <h3 className="text-2xl md:text-3xl font-medium text-white leading-tight tracking-tight">
-                                            {study.subtitle}
-                                        </h3>
-                                    </div>
-                                    <p className="relative z-10 text-sm md:text-base text-white/60 leading-relaxed font-medium">
-                                        {study.description}
-                                    </p>
-                                </motion.div>
-                            );
-
-                            return (
-                                <SwiperSlide
-                                    key={i}
-                                    className="!h-auto"
-                                    style={{
-                                        minHeight: '420px'
-                                    }}
-                                >
-                                    {study.href.startsWith('/') ? (
-                                        <Link to={study.href} className="block h-full">
-                                            {Content}
-                                        </Link>
-                                    ) : (
-                                        <div className="h-full">
-                                            {Content}
-                                        </div>
-                                    )}
-                                </SwiperSlide>
-                            );
-                        })}
-                    </Swiper>
-                </div>
+            <div style={{ marginTop: 'clamp(24px, 4%, 48px)' }}>
+              <Link
+                to={featured.href}
+                className="pw-submit-btn"
+                style={{
+                  color: 'var(--main-white)',
+                  fontSize: 'clamp(18px, 2vw, 28px)',
+                  margin: 0,
+                  display: 'inline-block',
+                  textDecoration: 'none',
+                }}
+              >
+                Read case study →
+              </Link>
             </div>
-        </section>
-    );
+          </motion.div>
+        </div>
+
+        {/* Thumbnail row */}
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${Math.min(CASE_STUDIES.length, 5)}, 1fr)` }}>
+          {CASE_STUDIES.map((study, i) => {
+            const thumbImg = study.image;
+            return (
+              <button
+                key={study.id}
+                onClick={() => setActiveIdx(i)}
+                className="group relative overflow-hidden"
+                style={{
+                  aspectRatio: '1/1',
+                  borderRight: i < CASE_STUDIES.length - 1 ? '1px solid rgba(255,255,255,0.1)' : 'none',
+                  borderTop: '1px solid rgba(255,255,255,0.12)',
+                  cursor: 'pointer',
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  position: 'relative',
+                }}
+              >
+                <img
+                  src={thumbImg}
+                  alt={study.title}
+                  className="w-full h-full transition-all duration-700"
+                  style={{
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    background: '#111',
+                    filter: i === activeIdx ? 'none' : 'grayscale(100%) brightness(0.4)',
+                    transform: i === activeIdx ? 'scale(1.05)' : 'scale(1)',
+                    transition: 'all 0.6s cubic-bezier(0.5, 1, 0.89, 1)',
+                  }}
+                />
+                {/* Active indicator */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    height: 3,
+                    background: 'var(--main-white)',
+                    transform: i === activeIdx ? 'scaleX(1)' : 'scaleX(0)',
+                    transformOrigin: 'left',
+                    transition: 'transform 0.6s cubic-bezier(0.5, 1, 0.89, 1)',
+                  }}
+                />
+                {/* Title overlay */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    display: 'flex',
+                    alignItems: 'flex-end',
+                    padding: 12,
+                    background: i === activeIdx ? 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%)' : 'rgba(0,0,0,0.2)',
+                    transition: 'background 0.5s ease',
+                  }}
+                >
+                  <span
+                    className="pw-label"
+                    style={{
+                      color: 'rgba(255,255,255,0.8)',
+                      fontSize: '9px',
+                      letterSpacing: '0.15em',
+                    }}
+                  >
+                    {study.title.toUpperCase()}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+      </div>
+    </section>
+  );
 }

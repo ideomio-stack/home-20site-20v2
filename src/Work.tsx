@@ -1,18 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring, useInView, useTransform } from 'motion/react';
+import { Aperiod } from './components/Aperiod';
 import {
   Linkedin,
-  Instagram,
-  Twitter,
   Menu,
   X,
   ArrowRight,
-  Dribbble,
   ArrowUpRight,
   Asterisk
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CASE_STUDIES } from './data/siteData';
+import { WordReveal } from './components/WordReveal';
 
 const Cursor = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -78,74 +77,24 @@ const Cursor = () => {
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [visible, setVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 50);
-
-      if (currentScrollY > lastScrollY && currentScrollY > 200) {
-        setVisible(false);
-      } else {
-        setVisible(true);
-      }
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
 
   return (
     <motion.nav
-      initial={{ y: 0 }}
-      animate={{ y: visible ? 0 : -100 }}
-      transition={{ duration: 0.3 }}
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-700 ${scrolled ? 'bg-black/80 backdrop-blur-xl py-4 border-b border-white/10 text-white' : 'bg-transparent py-8 text-black'}`}
+      className="fixed top-0 left-0 w-full z-[100] px-6 py-8 md:px-12 flex justify-between items-center mix-blend-difference text-white"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex justify-between items-center">
-        <MagneticButton>
-          <Link to="/" className="flex items-center group">
-            <span className="text-3xl font-bold tracking-tighter flex items-center leading-none" style={{ fontFamily: "var(--font-circular)" }}>
-              IDEOM
-              <motion.img
-                src={scrolled ? "/asterisk-transparent-white.png" : "/asterisk-transparent-black.png"}
-                alt="*"
-                className="w-4 h-4 ml-0.5 mt-[0.35rem] flex-shrink-0"
-                animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-              />
-            </span>
-          </Link>
-        </MagneticButton>
+      <Link to="/" className="flex items-center group">
+        <span className="text-3xl font-bold tracking-tighter flex items-end leading-none">
+          IDEOM
+          <Aperiod color="white" size="1rem" className="mb-1" />
+        </span>
+      </Link>
 
-        <div className="hidden md:flex items-center gap-12">
-          {['Portfolio', 'Services', 'About', 'Contact'].map((item) => (
-            <div key={item}>
-              <MagneticButton>
-                <Link to={item === 'Portfolio' ? '/work' : '/'} className="text-sm font-bold uppercase tracking-widest hover:opacity-50 transition-opacity">
-                  {item}
-                </Link>
-              </MagneticButton>
-            </div>
-          ))}
-          <MagneticButton>
-            <button
-              className={`w-10 h-10 flex items-center justify-center rounded-full glass ${scrolled ? 'hover:bg-white hover:text-black border-white/20' : 'hover:bg-black hover:text-white border-black/20'} transition-all duration-500`}
-              onClick={() => setIsOpen(true)}
-            >
-              <Menu size={20} />
-            </button>
-          </MagneticButton>
-        </div>
-
-        <button className={`md:hidden ${scrolled ? 'text-white' : 'text-black'}`} onClick={() => setIsOpen(true)}>
-          <Menu size={24} />
-        </button>
-      </div>
+      <button
+        className="text-xs font-bold uppercase tracking-[0.4em] hover:opacity-50 transition-opacity"
+        onClick={() => setIsOpen(true)}
+      >
+        (MENU)
+      </button>
 
       <AnimatePresence>
         {isOpen && (
@@ -153,35 +102,32 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black text-white z-[100] flex flex-col"
+            className="fixed inset-0 bg-black text-white z-[200] flex flex-col"
           >
             <div className="flex justify-between items-center p-12">
-              <span className="text-3xl font-bold tracking-tighter flex items-center leading-none" style={{ fontFamily: "var(--font-circular)" }}>
+              <span className="text-3xl font-bold tracking-tighter flex items-end leading-none">
                 IDEOM
-                <motion.img
-                  src="/asterisk-transparent-white.png"
-                  alt="*"
-                  className="w-4 h-4 ml-0.5 mt-[0.35rem] flex-shrink-0"
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-                />
+                <Aperiod color="white" size="1rem" className="mb-1" />
               </span>
-              <button onClick={() => setIsOpen(false)} className="w-12 h-12 rounded-full glass flex items-center justify-center hover:rotate-90 transition-transform duration-500 border-white/20">
-                <X size={32} />
+              <button
+                onClick={() => setIsOpen(false)}
+                className="text-xs font-bold uppercase tracking-[0.4em] hover:opacity-50 transition-opacity"
+              >
+                (CLOSE)
               </button>
             </div>
 
-            <div className="flex flex-col items-center justify-center flex-grow gap-4">
-              {['Home', 'Portfolio', 'Services', 'About', 'Contact'].map((item, i) => (
+            <div className="flex flex-col items-center justify-center flex-grow">
+              {['WORK', 'SERVICES', 'ABOUT', 'CONTACT'].map((item, i) => (
                 <motion.div
                   key={item}
-                  initial={{ y: 50, opacity: 0 }}
+                  initial={{ y: 100, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.1 + 0.2 }}
+                  transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Link
-                    to={item === 'Home' ? '/' : (item === 'Portfolio' ? '/work' : '/')}
-                    className="text-6xl md:text-9xl font-bold tracking-tighter hover:opacity-50 transition-all duration-500"
+                    to={item === 'WORK' ? '/work' : (item === 'ABOUT' ? '/about' : '/')}
+                    className="text-7xl md:text-[min(10vw,150px)] font-bold tracking-tighter uppercase leading-[0.9] hover:italic transition-all duration-500"
                     onClick={() => setIsOpen(false)}
                   >
                     {item}
@@ -190,13 +136,11 @@ const Navbar = () => {
               ))}
             </div>
 
-            <div className="p-12 flex justify-between items-end border-t border-white/10">
-              <div className="flex gap-8">
-                {['LI', 'IG', 'TW', 'BE'].map(s => (
-                  <a key={s} href="#" className="text-sm font-bold tracking-widest hover:opacity-50 transition-colors">{s}</a>
-                ))}
+             <div className="p-12 flex justify-between items-end border-t border-white/10 text-[10px] font-bold uppercase tracking-[0.4em] text-white/40">
+              <div className="flex gap-12">
+                <a href="https://www.linkedin.com/company/just-an-ideom" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LINKEDIN</a>
               </div>
-              <p className="text-xs text-neutral-500 uppercase tracking-widest">© 2026 IDEOM STUDIO</p>
+              <p>© 2026 IDEOM STUDIO</p>
             </div>
           </motion.div>
         )}
@@ -238,22 +182,23 @@ const HeroHeader = () => {
   return (
     <header className="relative w-full h-[110vh] flex items-center justify-start overflow-hidden">
       <motion.div
-        className="absolute inset-0 z-20 bg-black flex items-center justify-start px-6 md:px-12"
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 0 }}
-        transition={{ delay: 1.8, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        style={{ pointerEvents: 'none' }}
+        className="absolute inset-0 z-20 bg-black flex items-center justify-start px-6 md:px-12 pointer-events-none"
       >
         <motion.div
           initial={{ scale: 4, x: '-8%' }}
           animate={{ scale: 1, x: 0 }}
           transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col leading-[0.82] font-bold tracking-tighter uppercase select-none"
-          style={{ fontFamily: 'var(--font-sans)' }}
         >
-          <span className="text-[18vw] text-white">Crafting</span>
-          <span className="text-[18vw] text-white/30 italic" style={{ fontFamily: 'var(--font-serif)' }}>Digital</span>
-          <span className="text-[18vw] text-white">ideoms</span>
+          <span className="text-[18vw] text-white">
+            <WordReveal text="CRAFTING" />
+          </span>
+          <span className="text-[18vw] text-white/30 italic">
+            <WordReveal text="DIGITAL" delay={0.2} />
+          </span>
+          <span className="text-[18vw] text-white">
+            <WordReveal text="IDEOMS" delay={0.4} />
+          </span>
         </motion.div>
       </motion.div>
 
@@ -262,26 +207,13 @@ const HeroHeader = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 2.4, duration: 0.8, ease: 'easeOut' }}
         className="relative z-10 flex flex-col leading-[0.82] font-bold tracking-tighter uppercase select-none px-6 md:px-12"
-        style={{ fontFamily: 'var(--font-sans)' }}
       >
         {/* CRAFTING + spinning asterisk on the right */}
         <div className="flex items-center gap-6">
           <span className="text-[18vw] text-black leading-[0.82]">Crafting</span>
-          <motion.img
-            src="/asterisk-transparent-black.png"
-            alt="Ideom"
-            className="w-[5vw] h-[5vw] object-contain select-none flex-shrink-0"
-            style={{ opacity: 0.18, marginTop: '1vw' }}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 0.18, scale: 1, rotate: 360 }}
-            transition={{
-              opacity: { delay: 3.0, duration: 1 },
-              scale: { delay: 3.0, duration: 1.2, ease: [0.16, 1, 0.3, 1] },
-              rotate: { repeat: Infinity, duration: 20, ease: 'linear', delay: 3.0 }
-            }}
-          />
+          <Aperiod color="black" size="5vw" className="opacity-[0.18] mt-[1vw]" />
         </div>
-        <span className="text-[18vw] text-black/20 italic" style={{ fontFamily: 'var(--font-serif)' }}>Digital</span>
+        <span className="text-[18vw] text-black/20 italic">Digital</span>
         <div className="flex items-center gap-12">
           <span className="text-[18vw] text-black">ideoms</span>
           <motion.div
@@ -301,7 +233,7 @@ const HeroHeader = () => {
         transition={{ delay: 3.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         className="absolute bottom-12 right-6 md:right-12 max-w-sm text-right z-30 hidden md:flex flex-col items-end gap-12"
       >
-        <p className="text-[18px] text-neutral-500 leading-tight font-medium">
+        <p className="text-[18px] text-neutral-500 leading-tight">
           We translate complex ideas into visual languages that resonate. Every project is a unique expression of digital excellence.
         </p>
 
@@ -315,14 +247,7 @@ const HeroHeader = () => {
 
           {/* Spinning Ideom asterisk button */}
           <div className="relative w-24 h-24 rounded-full bg-black flex items-center justify-center overflow-hidden shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:shadow-black/30 flex-shrink-0">
-            {/* Spinning asterisk */}
-            <motion.img
-              src="/asterisk-transparent-white.png"
-              alt="Ideom"
-              className="w-10 h-10 object-contain select-none"
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
-            />
+            <Aperiod color="white" size="2.5rem" />
           </div>
         </div>
       </motion.div>
@@ -330,167 +255,114 @@ const HeroHeader = () => {
   );
 };
 
-// ── Inner Row Stacked Card ──
-// Implements "Parent sticky and animated" pattern:
-//   • Parent (ScrollStack) is sticky — holds in viewport
-//   • Each inner card animates based on scroll progress
-//   • Previous cards get: perspective rotation, scale-down, opacity dim
-//   • Progressive offset creates the stepped stacking look
-//   • Last card does NOT animate (Do Not Animate State Item)
-const OFFSET_PX = 20;          // Progressive offset between stacked cards
-const PERSPECTIVE_DEG = -8;    // 3D perspective tilt (right edge recedes)
-const SCALE_END = 0.92;        // End scale for receding cards
-const OPACITY_END = 0.65;      // End overlay opacity
+// ── Typographic Project List (Proweb Inspired) ──
+// Oversized typography list with hover image reveal
+const TypographicProjectList = ({ projects }: { projects: any[] }) => {
+  const [hoveredProject, setHoveredProject] = useState<string | number | null>(null);
 
-const StackCard = ({ project, index, total, parentProgress }: any) => {
-  const isLast = index === total - 1;
+  // Mouse position state for moving the image
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  // Each card owns a slice of the parent's scroll
-  const start = index / total;
-  const end = (index + 1) / total;
-  const cardProgress = useTransform(parentProgress, [start, end], [0, 1]);
-
-  const ease = (t: number) => t * t * (3 - 2 * t); // smoothstep
-
-  // Animation values — last card never animates
-  const scale = useTransform(
-    cardProgress, [0, 0.4, 1], [1, 1, isLast ? 1 : SCALE_END], { ease }
-  );
-  const rotateY = useTransform(
-    cardProgress, [0, 0.4, 1], [0, 0, isLast ? 0 : PERSPECTIVE_DEG], { ease }
-  );
-  const overlayOpacity = useTransform(
-    cardProgress, [0, 0.3, 1], [0, 0, isLast ? 0 : OPACITY_END]
-  );
-
-  const Wrapper = (project.href || '').startsWith('/') ? Link : 'div';
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   return (
-    <div
-      className="sticky px-6 md:px-12"
-      style={{
-        // Progressive offset — each card starts slightly lower, creating a visible stack edge
-        top: `calc(88px + ${index * OFFSET_PX}px)`,
-        zIndex: index + 10,
-        // 3D perspective context for rotateY
-        perspective: '1200px',
-        perspectiveOrigin: '75% center',
-      }}
-    >
-      <motion.article
-        className="w-full bg-[#111] rounded-[28px] border border-white/5 overflow-hidden"
-        style={{
-          scale,
-          rotateY,
-          transformOrigin: 'left center',
-          transformStyle: 'preserve-3d',
-          boxShadow: '0 30px 80px rgba(0,0,0,0.7)',
-        }}
-      >
-        <div className="relative p-10 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[72vh]">
-          {/* Ghost index */}
-          <div
-            className="absolute right-8 top-6 text-[11vw] font-black text-white/[0.03] pointer-events-none select-none italic leading-none"
-            style={{ fontFamily: 'var(--font-serif)' }}
-          >
-            0{index + 1}
-          </div>
-
-          {/* Dim overlay — fades in as card gets covered */}
+    <div className="relative w-full py-20 lg:py-40 group/list">
+      {/* Container for the following image */}
+      <AnimatePresence>
+        {hoveredProject !== null && (
           <motion.div
-            className="absolute inset-0 bg-black rounded-[28px] pointer-events-none z-20"
-            style={{ opacity: overlayOpacity }}
-          />
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              x: mousePos.x - 300, // offset by half width
+              y: mousePos.y - 200, // offset by half height
+            }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{
+              opacity: { duration: 0.3 },
+              scale: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+              x: { type: "spring", damping: 30, stiffness: 200, mass: 0.5 },
+              y: { type: "spring", damping: 30, stiffness: 200, mass: 0.5 },
+            }}
+            className="pointer-events-none fixed top-0 left-0 z-[40] hidden md:block w-[600px] h-[400px]"
+          >
+            {projects.map((project) => (
+              project.id === hoveredProject && (
+                <div
+                  key={project.id}
+                  className="w-full h-full rounded-2xl overflow-hidden bg-[#111] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] flex items-center justify-center"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className={`w-full h-full ${project.imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                  />
+                </div>
+              )
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-          {/* Left: copy */}
-          <div className="lg:col-span-5 space-y-7 order-2 lg:order-1 text-white relative z-10">
-            <div className="space-y-3">
-              <span className="inline-block px-3 py-1 rounded-sm bg-white/10 text-white text-[10px] font-bold uppercase tracking-widest">
+      <div className="flex flex-col relative z-50">
+        {projects.map((project, index) => (
+          <Link
+            key={project.id}
+            to={project.href || "#"}
+            onMouseEnter={() => setHoveredProject(project.id)}
+            onMouseLeave={() => setHoveredProject(null)}
+            className="group relative border-t border-white/10 last:border-b py-10 md:py-16 px-6 md:px-12 flex flex-col md:flex-row md:items-center gap-4 md:gap-12 transition-all duration-500 hover:bg-white/[0.02]"
+          >
+            {/* Index */}
+            <span className="text-xl md:text-3xl italic text-white/30 group-hover:text-white/60 transition-colors">
+              0{index + 1}
+            </span>
+
+            {/* Title */}
+            <h2 className="text-5xl md:text-[clamp(4rem,8vw,12rem)] font-bold tracking-tighter uppercase leading-[0.85] text-white/40 group-hover:text-white md:group-hover:translate-x-8 transition-all duration-500 will-change-transform">
+              {project.title}
+            </h2>
+
+            {/* Tags / Category */}
+            <div className="md:ml-auto flex flex-col items-start md:items-end gap-3 mt-4 md:mt-0">
+              <span className="text-xs font-bold uppercase tracking-[0.3em] text-white/40 group-hover:text-white transition-colors">
                 {project.category}
               </span>
-              <h2 className="text-5xl md:text-[clamp(2.5rem,4.5vw,4rem)] font-bold tracking-tighter leading-[0.92]">
-                {project.title}
-              </h2>
-            </div>
-            <p className="text-sm text-neutral-400 leading-relaxed line-clamp-3">
-              {project.description}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {(project.tags || '').split(' • ').slice(0, 3).map((tag: string) => (
-                <span
-                  key={tag}
-                  className="text-[9px] font-bold text-white/25 uppercase tracking-widest border border-white/[0.08] px-3 py-1.5 rounded-full"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <div className="pt-5 border-t border-white/[0.06] flex items-baseline gap-3">
-              <span className="text-5xl font-bold tracking-tighter text-white italic" style={{ fontFamily: 'var(--font-serif)' }}>
-                {project.metric}
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">
-                {project.metricLabel}
+              <span className="text-[10px] uppercase tracking-widest text-white/20">
+                {project.metric} {project.metricLabel}
               </span>
             </div>
-          </div>
 
-          {/* Right: image */}
-          <div className="lg:col-span-7 relative order-1 lg:order-2 z-10">
-            {/* @ts-ignore */}
-            <Wrapper to={project.href || '#'} className="block group">
-              <div
-                className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10"
-                style={{ background: project.imageBg || 'transparent' }}
+            {/* Mobile Reveal Image (Animated on Scroll) */}
+            <div className="md:hidden mt-8 relative w-full h-[250px] flex items-center justify-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.7, rotate: index % 2 === 0 ? -8 : 8, x: index % 2 === 0 ? -20 : 20 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: index % 2 === 0 ? -3 : 3, x: 0 }}
+                viewport={{ amount: 0.6 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="w-[85vw] h-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 z-40"
+                style={{ backgroundColor: project.imageBg || '#111' }}
               >
                 <img
                   src={project.image}
                   alt={project.title}
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full transition-transform duration-[1.5s] group-hover:scale-105 ${project.imageFit === 'contain' ? 'object-contain p-4' : 'object-cover'}`}
+                  className={`w-full h-full ${project.imageFit === "contain" ? "object-contain p-6" : "object-cover"}`}
                 />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500" />
-                <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white flex items-center justify-center text-black opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-3 group-hover:translate-y-0">
-                  <ArrowUpRight size={15} />
-                </div>
-              </div>
-            </Wrapper>
-          </div>
-        </div>
-      </motion.article>
+              </motion.div>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };
-
-// ── ScrollStack: Parent sticky container ──
-// Tracks the window scroll. All inner cards are sticky and overlap each other.
-const ScrollStack = ({ projects }: { projects: any[] }) => {
-  const container = useRef<HTMLDivElement>(null);
-
-  // Use layoutEffect scroll — track scroll relative to this tall container
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ['start start', 'end end'],
-  });
-
-  return (
-    <div
-      ref={container}
-      style={{ height: `${projects.length * 100}vh`, position: 'relative' }}
-    >
-      {projects.map((project, i) => (
-        <StackCard
-          key={project.id}
-          project={project}
-          index={i}
-          total={projects.length}
-          parentProgress={scrollYProgress}
-        />
-      ))}
-    </div>
-  );
-};
-
 
 export default function Work() {
   const { scrollYProgress } = useScroll();
@@ -501,7 +373,7 @@ export default function Work() {
   });
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white" style={{ overflowX: 'clip' }}>
+    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white overflow-x-clip">
       <div className="noise" />
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-black z-[100] origin-left"
@@ -513,9 +385,9 @@ export default function Work() {
       <main className="relative z-10">
         <HeroHeader />
 
-        <div className="relative z-20 bg-black rounded-t-[40px] md:rounded-t-[80px] -mt-20">
-          <div className="max-w-[1440px] mx-auto pb-40">
-            <ScrollStack projects={CASE_STUDIES} />
+        <div className="relative z-20 bg-black -mt-20">
+          <div className="max-w-[1440px] mx-auto pb-40 relative z-10" key="proweb-list-v3">
+            <TypographicProjectList projects={CASE_STUDIES} />
 
             <section className="mt-40 py-40 relative flex flex-col items-center text-center px-6">
               <div className="absolute inset-0 bg-white/5 blur-[150px] rounded-full" />
@@ -552,22 +424,18 @@ export default function Work() {
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-24 mb-40 text-left">
             <div className="col-span-1 lg:col-span-2 space-y-12">
-              <span className="text-4xl font-bold tracking-tighter uppercase flex items-center leading-none">
+              <span className="text-4xl font-bold tracking-tighter uppercase flex items-end leading-none">
                 IDEOM
-                <motion.img
-                  src="/asterisk-transparent-white.png"
-                  alt="*"
-                  className="w-[0.2em] h-[0.2em] ml-[0.02em] self-end flex-shrink-0"
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-                />
+                <Aperiod color="white" size="0.2em" />
               </span>
               <p className="text-3xl md:text-5xl text-neutral-400 font-medium leading-tight max-w-xl">
                 Transforming the digital landscape through intentional design.
               </p>
               <div className="flex gap-6">
-                {[Linkedin, Instagram, Twitter, Dribbble].map((Icon, i) => (
-                  <a key={i} href="#" className="w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-white hover:text-black transition-all duration-500 border border-white/10 text-white">
+                {[
+                  { Icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/company/just-an-ideom' },
+                ].map(({ Icon, label, href }, i) => (
+                  <a key={i} href={href} target="_blank" rel="noopener noreferrer" title={label} aria-label={label} className="w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-white hover:text-black transition-all duration-500 border border-white/10 text-white">
                     <Icon size={24} />
                   </a>
                 ))}

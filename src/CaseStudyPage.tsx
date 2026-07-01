@@ -23,7 +23,7 @@ export default function CaseStudyPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white p-12 text-center font-sans tracking-tight">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white p-12 text-center tracking-tight">
         <h1 className="text-4xl md:text-6xl font-bold mb-4 uppercase">Case Study Not Found</h1>
         <p className="text-xl text-white/60 mb-8 max-w-2xl">
           We couldn't find the case study you're looking for.

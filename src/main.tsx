@@ -7,6 +7,7 @@ import TermsOfService from './TermsOfService.tsx';
 import FreeGuide from './FreeGuide.tsx';
 import CaseStudyPage from './CaseStudyPage.tsx';
 import Work from './Work.tsx';
+import About from './About.tsx';
 import './index.css';
 
 function ScrollToTop() {
@@ -30,6 +31,7 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/about" element={<About />} />
         <Route path="/case-study/:slug" element={<CaseStudyPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />

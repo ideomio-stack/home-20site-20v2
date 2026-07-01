@@ -6,4 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
-.npm-cache/\n.gemini/
+.npm-cache/
+.npm_local/
+.gemini/

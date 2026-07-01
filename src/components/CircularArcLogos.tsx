@@ -81,13 +81,11 @@ export function CircularArcLogos() {
 
             <div
                 ref={containerRef}
-                className="relative w-full"
-                style={{ height: "150px", perspective: "1200px" }}
+                className="relative w-full arc-container"
             >
                 <div
                     ref={stripRef}
-                    className="absolute flex items-center gap-16"
-                    style={{ willChange: "transform" }}
+                    className="absolute flex items-center gap-16 arc-strip"
                 >
                     {LOGOS_TRIPLED.map((logo, i) => (
                         <div
@@ -97,22 +95,21 @@ export function CircularArcLogos() {
                         >
                             <div
                                 ref={(el) => { innersRef.current[i] = el; }}
-                                className="flex items-center justify-center group transform-gpu"
-                                style={{ transformStyle: "preserve-3d", willChange: "transform" }}
+                                className="flex items-center justify-center group transform-gpu arc-inner"
                             >
                                 {logo.type === "image" ? (
                                     <img
                                         src={logo.src}
                                         alt={logo.alt}
-                                        className={`w-auto h-auto max-h-[60px] max-w-[180px] object-contain px-2 mix-blend-multiply grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 ${logo.alt === "Mutimer" ? "contrast-[1.2] brightness-[1.1]" : ""
+                                        className={`w-auto h-auto max-h-[60px] max-w-[180px] object-contain px-2 mix-blend-multiply grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 ${logo.scale ? 'logo-scaled' : ''} ${logo.alt === "Mutimer" ? "contrast-[1.2] brightness-[1.1]" : ""
                                             }`}
-                                        style={logo.scale ? { transform: `scale(${logo.scale})` } : undefined}
+                                        {...(logo.scale ? { 'data-scale': logo.scale } as any : {})}
+                                        ref={(el) => { if (el && logo.scale) el.style.setProperty('--logo-scale', String(logo.scale)); }}
                                         draggable={false}
                                     />
                                 ) : (
                                     <div className="flex flex-col items-center grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 select-none">
                                         <span
-                                            style={{ fontFamily: "'Playfair Display', 'Instrument Serif', Georgia, serif" }}
                                             className="text-4xl font-extrabold text-black tracking-tight leading-none"
                                         >
                                             {logo.text}

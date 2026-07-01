@@ -49,24 +49,18 @@ export function ScrollDrivenTicker() {
     return (
         <section
             ref={containerRef}
-            className="bg-transparent py-20 overflow-x-hidden relative flex flex-col justify-center items-center"
-            style={{
-                width: '100vw',
-                marginLeft: 'calc(-50vw + 50%)',
-                marginRight: 'calc(-50vw + 50%)',
-            }}
+            className="bg-transparent py-20 overflow-x-hidden relative flex flex-col justify-center items-center ticker-section"
         >
             <div
                 ref={headlineRef}
                 className="flex items-baseline gap-x-4 whitespace-nowrap will-change-transform"
             >
-                <span className="text-[6vw] font-medium tracking-tighter text-black leading-none">
+                <span className="text-[6vw] font-bold tracking-tighter text-white leading-none uppercase">
                     Human-centered
                 </span>
 
                 <div
-                    className="text-[6vw] relative inline-block overflow-hidden align-top"
-                    style={{ height: '1.3em' }}
+                    className="text-[6vw] relative inline-block overflow-hidden align-top ticker-word"
                 >
                     <motion.div
                         animate={{ y: `-${index * 1.3}em` }}
@@ -76,12 +70,8 @@ export function ScrollDrivenTicker() {
                         {words.map((word, i) => (
                             <div
                                 key={i}
-                                className="flex items-center font-medium tracking-tighter"
-                                style={{
-                                    height: '1.3em',
-                                    filter: index === i + 1 ? 'blur(2px)' : 'blur(0px)',
-                                    transition: 'filter 0.4s ease-out',
-                                }}
+                                className="flex items-center font-bold tracking-tighter uppercase text-white ticker-word ticker-word-blur"
+                                ref={(el) => { if (el) el.style.filter = index === i + 1 ? 'blur(2px)' : 'blur(0px)'; }}
                             >
                                 {word}
                             </div>

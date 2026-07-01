@@ -76,6 +76,8 @@ export function ImageTrail({ images }: ImageTrailProps) {
         };
 
         const onMouseMove = (e: MouseEvent) => {
+            if (window.matchMedia("(max-width: 768px)").matches) return;
+
             const rect = container.getBoundingClientRect();
             mouseRef.current.x = e.clientX - rect.left;
             mouseRef.current.y = e.clientY - rect.top;
@@ -90,6 +92,28 @@ export function ImageTrail({ images }: ImageTrailProps) {
                 spawnImage();
                 lastSpawnRef.current.x = mouseRef.current.x;
                 lastSpawnRef.current.y = mouseRef.current.y;
+            }
+        };
+
+        const onScroll = () => {
+            if (!window.matchMedia("(max-width: 768px)").matches) return;
+
+            const rect = container.getBoundingClientRect();
+            const triggerY = window.innerHeight / 2;
+            const isInView = rect.top < triggerY && rect.bottom > triggerY;
+            if (!isInView) return;
+
+            const currentScroll = window.scrollY;
+            const dy = Math.abs(currentScroll - lastSpawnRef.current.y);
+
+            if (dy > TRAIL_SPAWN_THRESHOLD) {
+                // Randomize X within bounds
+                mouseRef.current.x = (Math.random() * 0.6 + 0.2) * rect.width;
+                // Position Y relative to container, centered in viewport
+                mouseRef.current.y = (window.innerHeight / 2) - rect.top;
+
+                spawnImage();
+                lastSpawnRef.current.y = currentScroll;
             }
         };
 
@@ -121,7 +145,7 @@ export function ImageTrail({ images }: ImageTrailProps) {
                     wrapper.style.opacity = '0';
                     wrapper.style.transform = 'scale(0.95) translate(-50%, -50%)';
                 }
-            }, 600);
+            }, 800); // slightly longer for mobile feel
 
             poolIndexRef.current++;
         }
@@ -129,11 +153,13 @@ export function ImageTrail({ images }: ImageTrailProps) {
         container.addEventListener('mouseenter', onMouseEnter);
         container.addEventListener('mouseleave', onMouseLeave);
         container.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('scroll', onScroll, { passive: true });
 
         return () => {
             container.removeEventListener('mouseenter', onMouseEnter);
             container.removeEventListener('mouseleave', onMouseLeave);
             container.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('scroll', onScroll);
             cancelAnimationFrame(rafRef.current);
             pool.forEach(wrapper => wrapper.remove());
         };

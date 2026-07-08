@@ -1,0 +1,2223 @@
+/* ============================================================
+   IDEOM DENTAL — division page styles
+   Scoped under .dental-page
+   ============================================================ */
+.dental-page {
+  --paper: #F1EEE7;
+  --paper-2: #E9E5DB;
+  --ink: #0B0B0B;
+  --ink-2: #4B4842;
+  --ghost: #D8D4CA;
+  --line: rgba(11, 11, 11, .14);
+  --night: #0C0C0C;
+  --paper-inv: #F1EEE7;
+  --ghost-inv: rgba(241, 238, 231, .22);
+  --line-inv: rgba(241, 238, 231, .16);
+  --accent: #3F6E63;       /* pine-teal — on cream */
+  --accent-2: #84B7A8;     /* lighter teal — on night */
+  --accent-soft: rgba(63, 110, 99, .12);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --maxw: 1240px;
+  --pad: clamp(22px, 5vw, 64px);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--main-text-fam, "Aeonik Pro", sans-serif);
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.dental-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.dental-page ::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dental-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dental-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.dental-page .disp {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: .92;
+}
+
+.dental-page .eyebrow {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dental-page .eyebrow .spark {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+.dental-page .inv .eyebrow {
+  color: rgba(241, 238, 231, .55);
+}
+
+.dental-page .spark {
+  display: inline-block;
+  color: currentColor;
+}
+
+.dental-page .spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dental-page .wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.dental-page section {
+  position: relative;
+}
+
+.dental-page .rise {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+
+.dental-page .rise.in {
+  opacity: 1;
+  transform: none;
+}
+
+.dental-page .rise.d1 {
+  transition-delay: .06s;
+}
+
+.dental-page .rise.d2 {
+  transition-delay: .12s;
+}
+
+.dental-page .rise.d3 {
+  transition-delay: .18s;
+}
+
+.dental-page .rise.d4 {
+  transition-delay: .24s;
+}
+
+/* NAV -------------------------------------------------------- */
+.dental-page .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--pad);
+  transition: transform .4s var(--ease);
+}
+
+.dental-page .nav.hide {
+  transform: translateY(-120%);
+}
+
+.dental-page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -.02em;
+}
+
+.dental-page .brand .lock {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.dental-page .brand .spark {
+  width: 9px;
+  height: 9px;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.dental-page .brand .div {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding-left: 9px;
+  margin-left: 3px;
+  border-left: 1px solid var(--line);
+}
+
+.dental-page .nav-menu {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.dental-page .nav-right {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.dental-page .nav-right a {
+  position: relative;
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  padding: 9px 18px;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+
+.dental-page .nav-right a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dental-page .overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--night);
+  color: var(--paper-inv);
+  transform: translateY(-100%);
+  transition: transform .55s var(--ease);
+  display: flex;
+  flex-direction: column;
+  padding: 22px var(--pad) 40px;
+}
+
+.dental-page .overlay.open {
+  transform: none;
+}
+
+.dental-page .overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dental-page .overlay-close {
+  background: none;
+  border: 0;
+  color: var(--paper-inv);
+  cursor: pointer;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.dental-page .overlay-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  margin: 24px 0;
+}
+
+.dental-page .overlay-nav a {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  font-size: clamp(34px, 8vw, 84px);
+  line-height: 1;
+  color: var(--ghost-inv);
+  transition: color .35s var(--ease);
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35em;
+}
+
+.dental-page .overlay-nav a .idx {
+  font-size: .22em;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: rgba(241, 238, 231, .4);
+}
+
+.dental-page .overlay-nav a:hover {
+  color: var(--paper-inv);
+}
+
+.dental-page .overlay-foot {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  color: rgba(241, 238, 231, .5);
+}
+
+.dental-page .overlay-foot a:hover {
+  color: var(--paper-inv);
+}
+
+/* HERO ------------------------------------------------------- */
+.dental-page .hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px var(--pad) 40px;
+}
+
+.dental-page .hero-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dental-page .hero .eyebrow {
+  margin-bottom: 24px;
+}
+
+.dental-page .hero-hi {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  font-size: clamp(19px, 2.6vw, 30px);
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.dental-page .hero h1 {
+  font-size: clamp(58px, 13vw, 180px);
+}
+
+.dental-page .hero h1 .l2 {
+  display: block;
+  color: var(--ghost);
+}
+
+.dental-page .hero h1 .l3 {
+  display: block;
+}
+
+.dental-page .hero h1 .mk {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.dental-page .hero .lede {
+  margin-top: 26px;
+  max-width: 56ch;
+  color: var(--ink-2);
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 500;
+  font-size: clamp(17px, 2.1vw, 22px);
+  line-height: 1.42;
+}
+
+.dental-page .hero .lede strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dental-page .hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.dental-page .btn {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  letter-spacing: .01em;
+  font-size: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  padding: 16px 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+
+.dental-page .btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.dental-page .btn .arrow {
+  width: 18px;
+  height: 18px;
+}
+
+.dental-page .btn-note {
+  color: var(--ink-2);
+  font-size: 14px;
+  max-width: 34ch;
+}
+
+.dental-page .hero-cue {
+  margin-top: min(7vh, 72px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* PROBLEM / MANIFESTO ---------------------------------------- */
+.dental-page .problem {
+  padding: clamp(80px, 13vw, 170px) 0;
+}
+
+.dental-page .problem .wrap {
+  max-width: 1000px;
+}
+
+.dental-page .problem .eyebrow {
+  margin-bottom: 40px;
+}
+
+.dental-page .problem .body {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 500;
+  font-size: clamp(23px, 3.1vw, 42px);
+  line-height: 1.28;
+  letter-spacing: -.018em;
+}
+
+.dental-page .problem .body p {
+  margin-bottom: 1.05em;
+}
+
+.dental-page .problem .body .em-ink {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dental-page .problem .body em {
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* SYSTEM (4 pillars) ----------------------------------------- */
+.dental-page .system {
+  padding: clamp(80px, 13vw, 160px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.dental-page .system-head {
+  margin-bottom: 52px;
+}
+
+.dental-page .system-head .eyebrow {
+  margin-bottom: 16px;
+}
+
+.dental-page .system-head h2 {
+  font-size: clamp(30px, 5.2vw, 64px);
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.dental-page .system-head p {
+  margin-top: 18px;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+.dental-page .pillar {
+  display: grid;
+  grid-template-columns: auto minmax(200px, .32fr) 1fr auto auto;
+  align-items: center;
+  gap: clamp(14px, 2.6vw, 34px);
+  padding: 26px 4px;
+  border-top: 1px solid var(--line);
+  transition: background .3s var(--ease), color .3s var(--ease), padding-left .3s var(--ease);
+}
+
+.dental-page .pillar:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.dental-page .pillar .n {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-2);
+  letter-spacing: .05em;
+}
+
+.dental-page .pillar .name {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1;
+}
+
+.dental-page .pillar .desc {
+  color: var(--ink-2);
+  font-size: 16px;
+  max-width: 52ch;
+}
+
+.dental-page .pillar .cat {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  opacity: .55;
+  transition: opacity .3s var(--ease), color .3s var(--ease);
+  white-space: nowrap;
+}
+
+.dental-page .pillar .go {
+  width: 20px;
+  height: 20px;
+  color: var(--ink-2);
+  opacity: .35;
+  transition: transform .3s var(--ease), opacity .3s var(--ease);
+}
+
+.dental-page .pillar:hover {
+  background: var(--ink);
+  color: var(--paper);
+  padding-left: 18px;
+}
+
+.dental-page .pillar:hover .n {
+  color: rgba(241, 238, 231, .6);
+}
+
+.dental-page .pillar:hover .desc {
+  color: rgba(241, 238, 231, .75);
+}
+
+.dental-page .pillar:hover .cat {
+  opacity: 1;
+  color: var(--accent-2);
+}
+
+.dental-page .pillar:hover .go {
+  opacity: 1;
+  color: var(--paper);
+  transform: translate(3px, -3px);
+}
+
+.dental-page .system-foot {
+  margin-top: 34px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: clamp(17px, 2.2vw, 24px);
+  letter-spacing: -.01em;
+  max-width: 44ch;
+}
+
+.dental-page .system-foot .u {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+/* PILLAR CAROUSEL -------------------------------------------- */
+.dental-page .pillar-carousel {
+  width: 100%;
+  overflow: hidden;
+  margin: 40px 0 0;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.dental-page .carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+  animation: carouselScroll 18s linear infinite;
+  width: max-content;
+}
+@keyframes carouselScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.dental-page .pillar-carousel:hover .carousel-track {
+  animation-play-state: paused;
+}
+.dental-page .carousel-slide {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 14px 26px;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.dental-page .carousel-slide:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.dental-page .carousel-n {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: .06em;
+}
+.dental-page .carousel-slide:hover .carousel-n {
+  color: var(--accent-2);
+}
+.dental-page .carousel-label {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: clamp(16px, 2vw, 20px);
+  letter-spacing: -.01em;
+}
+.dental-page .carousel-arrow {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--ink-2);
+  opacity: 0.4;
+}
+.dental-page .carousel-loop {
+  font-size: 24px;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+/* RECIPE / VENN (inverted) ----------------------------------- */
+.dental-page .recipe {
+  background: var(--night);
+  color: var(--paper-inv);
+  padding: clamp(80px, 13vw, 160px) 0;
+}
+
+.dental-page .recipe .eyebrow {
+  margin-bottom: 26px;
+}
+
+.dental-page .recipe h2 {
+  font-size: clamp(30px, 5.2vw, 64px);
+  max-width: 16ch;
+  line-height: 1.02;
+  margin-bottom: 14px;
+}
+
+.dental-page .recipe .sub {
+  color: rgba(241, 238, 231, .6);
+  max-width: 48ch;
+  margin-bottom: 56px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 500;
+  font-size: clamp(16px, 2vw, 20px);
+}
+
+.dental-page .recipe .em {
+  font-style: italic;
+  color: var(--accent-2);
+}
+
+.dental-page .venn-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+
+.dental-page .venn-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: manipulation;
+}
+
+.dental-page .venn-ring {
+  fill: none;
+  stroke: rgba(241, 238, 231, .5);
+  stroke-width: 1.4;
+  transition: stroke-opacity .3s var(--ease);
+}
+
+.dental-page .venn-fill {
+  opacity: 0;
+  transition: opacity .3s var(--ease);
+}
+
+.dental-page .venn-svg[data-active="left"] .fill-left {
+  opacity: 1;
+}
+
+.dental-page .venn-svg[data-active="right"] .fill-right {
+  opacity: 1;
+}
+
+.dental-page .venn-svg[data-active="lens"] .fill-lens {
+  opacity: 1;
+}
+
+.dental-page .venn-lbl {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: .01em;
+  fill: var(--paper-inv);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  transition: fill-opacity .3s var(--ease);
+}
+
+.dental-page .venn-lbl.side {
+  font-size: 20px;
+}
+
+.dental-page .venn-lbl.mid {
+  font-size: 17px;
+}
+
+.dental-page .venn-svg[data-active] .venn-lbl {
+  fill-opacity: .35;
+}
+
+.dental-page .venn-svg[data-active] .venn-ring {
+  stroke-opacity: .28;
+}
+
+.dental-page .venn-svg[data-active="left"] .lbl-left,
+.dental-page .venn-svg[data-active="right"] .lbl-right,
+.dental-page .venn-svg[data-active="lens"] .lbl-mid {
+  fill-opacity: 1;
+}
+
+.dental-page .venn-hit {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.dental-page .venn-panel {
+  min-height: 210px;
+}
+
+.dental-page .venn-panel .p-ey {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--accent-2);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.dental-page .venn-panel h3 {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.02;
+  margin-bottom: 16px;
+}
+
+.dental-page .venn-panel p {
+  color: rgba(241, 238, 231, .72);
+  max-width: 42ch;
+  font-size: 16px;
+}
+
+.dental-page .venn-panel .default h3 {
+  color: rgba(241, 238, 231, .9);
+}
+
+.dental-page .venn-panel .hint {
+  color: rgba(241, 238, 231, .5);
+  font-size: 15px;
+}
+
+.dental-page .venn-cards {
+  display: none;
+  margin-top: 34px;
+}
+
+.dental-page .venn-card {
+  border-top: 1px solid var(--line-inv);
+  padding: 22px 0;
+}
+
+.dental-page .venn-card .c-ey {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--accent-2);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.dental-page .venn-card h4 {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -.02em;
+  margin-bottom: 8px;
+}
+
+.dental-page .venn-card p {
+  color: rgba(241, 238, 231, .7);
+  font-size: 15px;
+}
+
+/* LOGO CAROUSEL --------------------------------------------- */
+.dental-page .logos {
+  padding: clamp(54px, 8vw, 88px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.dental-page .logos .cap {
+  max-width: var(--maxw);
+  margin: 0 auto 34px;
+  padding: 0 var(--pad);
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dental-page .logos .cap .spark {
+  width: 11px;
+  height: 11px;
+}
+
+.dental-page .marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.dental-page .logos-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(40px, 6vw, 84px);
+  width: max-content;
+  animation: marq 42s linear infinite;
+}
+
+.dental-page .logos:hover .logos-track {
+  animation-play-state: paused;
+}
+
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.dental-page .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  opacity: .42;
+  flex: none;
+  filter: grayscale(1);
+  transition: opacity .35s var(--ease);
+}
+
+.dental-page .logo:hover {
+  opacity: 1;
+}
+
+.dental-page .logo .lmark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.dental-page .logo .lname {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-size: 18px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.dental-page .logo .lname em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--ink-2);
+  display: block;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* CLIENT RESULTS -------------------------------------------- */
+.dental-page .results {
+  padding: clamp(80px, 13vw, 150px) 0 0;
+}
+
+.dental-page .results .eyebrow {
+  margin-bottom: 16px;
+}
+
+.dental-page .results h2 {
+  font-size: clamp(30px, 5.2vw, 64px);
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.dental-page .results .note {
+  margin-top: 18px;
+  color: var(--ink-2);
+  max-width: 66ch;
+  font-size: 15px;
+}
+
+.dental-page .results-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+  margin-top: 52px;
+}
+
+.dental-page .chart-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px 24px 18px;
+  background: var(--paper);
+}
+
+.dental-page .chart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dental-page .chart-top .t {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+
+.dental-page .chart-top .trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 100px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+
+.dental-page .chart-top .trend svg {
+  width: 13px;
+  height: 13px;
+}
+
+.dental-page .growth-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dental-page .growth-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.dental-page .growth-area {
+  fill: var(--accent-soft);
+  opacity: 0;
+  transition: opacity 1s var(--ease) .35s;
+}
+
+.dental-page .growth-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
+  transition: stroke-dashoffset 1.7s var(--ease);
+}
+
+.dental-page .growth-dot {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: center;
+  transition: opacity .3s var(--ease), transform .45s var(--ease);
+}
+
+.dental-page .growth-xlbl {
+  fill: var(--ink-2);
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.dental-page .results.in .growth-area {
+  opacity: 1;
+}
+
+.dental-page .results.in .growth-line {
+  stroke-dashoffset: 0;
+}
+
+.dental-page .results.in .growth-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dental-page .dots .growth-dot:nth-child(1) {
+  transition-delay: .55s;
+}
+.dental-page .dots .growth-dot:nth-child(2) {
+  transition-delay: .72s;
+}
+.dental-page .dots .growth-dot:nth-child(3) {
+  transition-delay: .9s;
+}
+.dental-page .dots .growth-dot:nth-child(4) {
+  transition-delay: 1.05s;
+}
+.dental-page .dots .growth-dot:nth-child(5) {
+  transition-delay: 1.2s;
+}
+.dental-page .dots .growth-dot:nth-child(6) {
+  transition-delay: 1.35s;
+}
+.dental-page .dots .growth-dot:nth-child(7) {
+  transition-delay: 1.5s;
+}
+
+.dental-page .countups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 34px;
+}
+
+.dental-page .cu {
+  border-top: 2px solid var(--accent);
+  padding-top: 16px;
+}
+
+.dental-page .cu .fig {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  font-size: clamp(36px, 4.6vw, 58px);
+  line-height: .85;
+  color: var(--ink);
+}
+
+.dental-page .cu .lab {
+  margin-top: 12px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.dental-page .cu:nth-child(odd) {
+  border-top: 2px solid var(--accent);
+  padding-top: 16px;
+}
+
+.dental-page .cu:nth-child(even) {
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+
+/* results ticker */
+.dental-page .ticker {
+  margin-top: clamp(56px, 8vw, 88px);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.dental-page .ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: tick 34s linear infinite;
+}
+
+.dental-page .ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.dental-page .ticker-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 0;
+  flex: none;
+}
+
+.dental-page .ticker-item .tv {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-size: clamp(20px, 2.6vw, 30px);
+  color: var(--ink);
+}
+
+.dental-page .ticker-item .tl {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.dental-page .tsep {
+  width: 12px;
+  height: 12px;
+  color: var(--accent);
+  margin: 0 clamp(22px, 3vw, 44px);
+  flex: none;
+}
+
+/* PROCESS ---------------------------------------------------- */
+.dental-page .process {
+  padding: clamp(80px, 13vw, 160px) 0;
+  background: var(--paper-2);
+}
+
+.dental-page .process .eyebrow {
+  margin-bottom: 22px;
+}
+
+.dental-page .process h2 {
+  font-size: clamp(30px, 5.2vw, 64px);
+  margin-bottom: 54px;
+  letter-spacing: -.03em;
+}
+
+.dental-page .step {
+  display: grid;
+  grid-template-columns: minmax(90px, .2fr) 1fr auto auto;
+  gap: clamp(16px, 3.4vw, 48px);
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+
+.dental-page .step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.dental-page .step .sn {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  font-size: clamp(38px, 5.4vw, 80px);
+  line-height: .85;
+}
+
+.dental-page .step .st {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: clamp(19px, 2.5vw, 28px);
+  letter-spacing: -.02em;
+  margin-bottom: 10px;
+}
+
+.dental-page .step .sd {
+  color: var(--ink-2);
+  max-width: 52ch;
+  font-size: 16px;
+}
+
+.dental-page .step .kpi {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-top: 8px;
+}
+
+.dental-page .step .dur {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  padding-top: 8px;
+}
+
+/* WHY US (inverted) ------------------------------------------ */
+.dental-page .why {
+  background: var(--night);
+  color: var(--paper-inv);
+  padding: clamp(80px, 13vw, 160px) 0;
+}
+
+.dental-page .why .eyebrow {
+  margin-bottom: 26px;
+}
+
+.dental-page .why h2 {
+  font-size: clamp(30px, 5.4vw, 64px);
+  max-width: 18ch;
+  line-height: 1.03;
+  margin-bottom: 52px;
+}
+
+.dental-page .why-row {
+  display: grid;
+  grid-template-columns: minmax(220px, .42fr) 1fr;
+  gap: clamp(18px, 4vw, 56px);
+  padding: 30px 0;
+  border-top: 1px solid var(--line-inv);
+  align-items: baseline;
+}
+
+.dental-page .why-row:last-child {
+  border-bottom: 1px solid var(--line-inv);
+}
+
+.dental-page .why-row .h {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: clamp(19px, 2.4vw, 27px);
+  letter-spacing: -.02em;
+}
+
+.dental-page .why-row .h em {
+  font-style: italic;
+  color: var(--accent-2);
+  font-weight: 800;
+}
+
+.dental-page .why-row .d {
+  color: rgba(241, 238, 231, .68);
+  font-size: 16px;
+  max-width: 60ch;
+}
+
+/* OFFER ------------------------------------------------------ */
+.dental-page .offer {
+  padding: clamp(80px, 13vw, 160px) 0;
+}
+
+.dental-page .offer .wrap {
+  max-width: 1040px;
+}
+
+.dental-page .offer .eyebrow {
+  margin-bottom: 22px;
+}
+
+.dental-page .offer h2 {
+  font-size: clamp(30px, 5.2vw, 60px);
+  letter-spacing: -.03em;
+  line-height: 1.02;
+  margin-bottom: 26px;
+  max-width: 20ch;
+}
+
+.dental-page .offer p {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--ink-2);
+  max-width: 64ch;
+  margin-bottom: 20px;
+}
+
+.dental-page .offer p strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dental-page .guarantee {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 24px 26px;
+  margin: 34px 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.dental-page .guarantee .g-h {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.dental-page .guarantee p {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 500;
+  font-size: clamp(18px, 2.3vw, 26px);
+  line-height: 1.34;
+  letter-spacing: -.012em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* FAQ -------------------------------------------------------- */
+.dental-page .faq {
+  padding: clamp(70px, 11vw, 150px) 0;
+  background: var(--paper-2);
+}
+
+.dental-page .faq .eyebrow {
+  margin-bottom: 44px;
+}
+
+.dental-page .faq details {
+  border-top: 1px solid var(--line);
+}
+
+.dental-page .faq details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.dental-page .faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 28px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  font-size: clamp(18px, 2.4vw, 26px);
+}
+
+.dental-page .faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.dental-page .faq summary .pm {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  position: relative;
+  transition: transform .3s var(--ease);
+}
+
+.dental-page .faq summary .pm::before,
+.dental-page .faq summary .pm::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dental-page .faq summary .pm::before {
+  width: 22px;
+  height: 2px;
+}
+
+.dental-page .faq summary .pm::after {
+  width: 2px;
+  height: 22px;
+  transition: transform .3s var(--ease);
+}
+
+.dental-page .faq details[open] summary .pm::after {
+  transform: translate(-50%, -50%) scaleY(0);
+}
+
+.dental-page .faq .ans {
+  padding: 0 4px 30px;
+  color: var(--ink-2);
+  max-width: 70ch;
+  font-size: 16px;
+}
+
+.dental-page .faq .ans strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* CTA / FOOTER ----------------------------------------------- */
+.dental-page .cta {
+  background: var(--night);
+  color: var(--paper-inv);
+  padding: clamp(90px, 15vw, 180px) var(--pad) 40px;
+}
+
+.dental-page .cta-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.dental-page .cta h2 {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  font-size: clamp(42px, 10vw, 150px);
+  line-height: .9;
+  margin-bottom: 30px;
+}
+
+.dental-page .cta h2 em {
+  font-style: italic;
+  color: var(--accent-2);
+}
+
+.dental-page .cta .lede {
+  color: rgba(241, 238, 231, .62);
+  font-size: clamp(17px, 2vw, 21px);
+  max-width: 48ch;
+  margin-bottom: 34px;
+}
+
+.dental-page .cta-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.dental-page .cta-btns .btn {
+  background: var(--paper-inv);
+  color: var(--night);
+  border-color: var(--paper-inv);
+}
+
+.dental-page .cta-btns .btn:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--night);
+}
+
+.dental-page .cta-btns .ghost {
+  background: transparent;
+  color: var(--paper-inv);
+  border-color: var(--line-inv);
+}
+
+.dental-page .cta-btns .ghost:hover {
+  background: transparent;
+  border-color: var(--paper-inv);
+  color: var(--paper-inv);
+}
+
+.dental-page .cta .mail {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  margin-top: 34px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-size: clamp(20px, 3vw, 34px);
+  border-bottom: 2px solid var(--line-inv);
+  padding-bottom: 6px;
+  transition: border-color .3s var(--ease);
+}
+
+.dental-page .cta .mail:hover {
+  border-color: var(--accent-2);
+}
+
+.dental-page .foot {
+  max-width: var(--maxw);
+  margin: clamp(70px, 10vw, 120px) auto 0;
+  border-top: 1px solid var(--line-inv);
+  padding-top: 44px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+}
+
+.dental-page .foot .f-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -.02em;
+}
+
+.dental-page .foot .f-brand .spark {
+  width: 11px;
+  height: 11px;
+  color: var(--accent-2);
+}
+
+.dental-page .foot .f-brand .div {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(241, 238, 231, .5);
+  padding-left: 9px;
+  border-left: 1px solid var(--line-inv);
+}
+
+.dental-page .foot .f-tag {
+  color: rgba(241, 238, 231, .5);
+  margin-top: 14px;
+  max-width: 36ch;
+  font-size: 14px;
+}
+
+.dental-page .foot .f-tag a {
+  color: var(--accent-2);
+}
+
+.dental-page .f-col .f-ey {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(241, 238, 231, .4);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.dental-page .f-col p,
+.dental-page .f-col a {
+  color: rgba(241, 238, 231, .72);
+  font-size: 14px;
+  display: block;
+  line-height: 1.7;
+}
+
+.dental-page .f-col a:hover {
+  color: var(--paper-inv);
+}
+
+.dental-page .f-bottom {
+  max-width: var(--maxw);
+  margin: 56px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: rgba(241, 238, 231, .4);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+}
+
+.dental-page .f-bottom a:hover {
+  color: var(--paper-inv);
+}
+
+/* CURSOR ----------------------------------------------------- */
+.dental-page .cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+  z-index: 90;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width .25s var(--ease), height .25s var(--ease), opacity .25s;
+  opacity: 0;
+}
+
+.dental-page .cursor.grow {
+  width: 38px;
+  height: 38px;
+}
+
+/* RESPONSIVE ------------------------------------------------- */
+@media(max-width: 960px) {
+  .dental-page .results-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .dental-page .venn-stage {
+    grid-template-columns: 1fr;
+  }
+  .dental-page .venn-panel {
+    display: none;
+  }
+  .dental-page .venn-cards {
+    display: block;
+  }
+  .dental-page .why-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .dental-page .pillar {
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+  }
+  .dental-page .pillar .desc {
+    grid-column: 1 / -1;
+    order: 5;
+    margin-top: 6px;
+  }
+  .dental-page .pillar .cat {
+    display: none;
+  }
+  .dental-page .step {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .dental-page .step .kpi,
+  .dental-page .step .dur {
+    padding-top: 0;
+  }
+  .dental-page .foot {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 560px) {
+  .dental-page .nav-right {
+    display: none;
+  }
+  .dental-page .brand .div {
+    display: none;
+  }
+  .dental-page .hero-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .dental-page .pillar {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+  .dental-page .pillar .go {
+    display: none;
+  }
+  .dental-page .foot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(hover: none), (pointer: coarse) {
+  .dental-page .cursor {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .dental-page * {
+    scroll-behavior: auto!important;
+  }
+  .dental-page .rise {
+    opacity: 1!important;
+    transform: none!important;
+    transition: none!important;
+  }
+  .dental-page .logos-track,
+  .dental-page .ticker-track {
+    animation: none!important;
+  }
+  .dental-page .growth-area,
+  .dental-page .growth-line,
+  .dental-page .growth-dot {
+    transition: none!important;
+  }
+}
+
+/* FREE GUIDE / LEAD MAGNET SECTION --------------------------- */
+.dental-page .guide-section {
+  padding: clamp(80px, 13vw, 160px) 0;
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.dental-page .guide-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(30px, 6vw, 60px);
+  max-width: 1000px;
+  margin: 40px auto 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+}
+.dental-page .guide-badge {
+  display: inline-block;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+.dental-page .disp-small {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 20px;
+}
+.dental-page .desc-med {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--ink-2);
+  max-width: 58ch;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+.dental-page .progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 34px;
+}
+.dental-page .progress-bar .progress {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s var(--ease);
+}
+.dental-page .step-badge {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+.dental-page .step-title {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: clamp(22px, 3.2vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  margin-bottom: 16px;
+}
+.dental-page .step-desc {
+  color: var(--ink-2);
+  margin-bottom: 30px;
+  max-width: 55ch;
+  font-size: 16px;
+}
+.dental-page .email-form {
+  margin-top: 10px;
+  max-width: 600px;
+}
+.dental-page .email-form .input-group {
+  display: flex;
+  gap: 12px;
+}
+.dental-page .email-form .text-input {
+  flex: 1;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 16px 24px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s var(--ease);
+}
+.dental-page .email-form .text-input:focus {
+  border-color: var(--accent);
+}
+.dental-page .email-form .inline-btn {
+  white-space: nowrap;
+}
+.dental-page .email-form .error-msg {
+  color: #C0392B;
+  font-size: 14px;
+  margin-top: 10px;
+  padding-left: 20px;
+}
+.dental-page .option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 550px;
+}
+.dental-page .btn-option {
+  width: 100%;
+  text-align: left;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+}
+.dental-page .btn-option:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.dental-page .unlocked-report {
+  animation: fadeIn 0.6s var(--ease) forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.dental-page .unlocked-report .report-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 30px;
+  margin-bottom: 34px;
+}
+.dental-page .unlocked-report .report-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.dental-page .unlocked-report .unlocked-badge {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: 11px;
+  color: #27AE60;
+  background: rgba(39, 174, 96, 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dental-page .unlocked-report .meta-info {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.dental-page .unlocked-report .report-title {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  font-size: clamp(26px, 3.8vw, 44px);
+  letter-spacing: -.02em;
+  margin-bottom: 24px;
+}
+.dental-page .unlocked-report .report-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+}
+.dental-page .unlocked-report .tab-btn {
+  background: none;
+  border: 0;
+  padding: 10px 18px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s var(--ease);
+}
+.dental-page .unlocked-report .tab-btn:hover {
+  color: var(--ink);
+}
+.dental-page .unlocked-report .tab-btn.active {
+  color: var(--accent);
+}
+.dental-page .unlocked-report .tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background: var(--accent);
+}
+.dental-page .unlocked-report .report-body {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  min-height: 280px;
+}
+.dental-page .unlocked-report .tab-pane h4 {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 750;
+  font-size: 24px;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.dental-page .unlocked-report .tab-pane p {
+  margin-bottom: 20px;
+  max-width: 75ch;
+}
+.dental-page .unlocked-report .report-quote {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-style: italic;
+  font-size: clamp(18px, 2.2vw, 24px);
+  color: var(--ink);
+  line-height: 1.4;
+  border-left: 3px solid var(--accent);
+  padding-left: 24px;
+  margin: 30px 0;
+  max-width: 65ch;
+}
+.dental-page .unlocked-report .stats-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 30px;
+  margin: 30px 0;
+  max-width: 650px;
+}
+.dental-page .unlocked-report .stat-item {
+  display: flex;
+  flex-direction: column;
+}
+.dental-page .unlocked-report .stat-val {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  font-size: clamp(32px, 4.5vw, 54px);
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.dental-page .unlocked-report .stat-desc {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.dental-page .unlocked-report .report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 30px 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  font-size: 15px;
+}
+.dental-page .unlocked-report .report-table th,
+.dental-page .unlocked-report .report-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.dental-page .unlocked-report .report-table th {
+  background: var(--paper-2);
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  color: var(--ink);
+}
+.dental-page .unlocked-report .report-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding-top: 40px;
+}
+.dental-page .btn-secondary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.dental-page .btn-secondary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* RESPONSIVE GUIDE ADJUSTMENTS */
+@media (max-width: 768px) {
+  .dental-page .email-form .input-group {
+    flex-direction: column;
+  }
+  .dental-page .unlocked-report .report-table,
+  .dental-page .report-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .dental-page .unlocked-report .stats-box,
+  .dental-page .stats-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* GUIDE GRID (Two teaser cards side by side) --------------------- */
+.dental-page .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px;
+  margin-top: 36px;
+}
+.dental-page .d-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+.dental-page .guide-teaser {
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.dental-page .guide-teaser:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px -12px rgba(0,0,0,.12);
+  border-color: var(--accent);
+}
+.dental-page .guide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -.01em;
+  color: var(--accent);
+  transition: gap 0.3s var(--ease);
+}
+.dental-page .guide-teaser:hover .guide-cta {
+  gap: 14px;
+}
+.dental-page .guide-cta .arrow {
+  width: 18px;
+  height: 18px;
+}
+
+/* REPORT OVERLAY (Full-screen modal) ----------------------------- */
+.dental-page .report-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--paper);
+  overflow-y: auto;
+  animation: overlayFadeIn 0.35s var(--ease);
+}
+@keyframes overlayFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dental-page .report-overlay-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+  position: relative;
+}
+.dental-page .report-close {
+  position: sticky;
+  top: 20px;
+  float: right;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .03em;
+  padding: 10px 20px;
+  border-radius: 100px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s var(--ease);
+}
+.dental-page .report-close:hover {
+  background: var(--accent);
+}
+.dental-page .report-overlay-content {
+  clear: both;
+  padding-top: 30px;
+}
+
+/* Gate sections (email + question gates) */
+.dental-page .gate-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.dental-page .gate-prompt {
+  margin-bottom: 32px;
+}
+.dental-page .gate-prompt h4 {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -.02em;
+  margin-bottom: 10px;
+}
+.dental-page .gate-prompt p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+/* Blurred preview (teaser of locked content) */
+.dental-page .blurred-preview {
+  filter: blur(6px);
+  opacity: 0.5;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-top: 24px;
+  padding: 24px;
+  background: linear-gradient(180deg, transparent, var(--paper) 90%);
+  border-radius: 12px;
+  position: relative;
+}
+.dental-page .blurred-preview h4 {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: 20px;
+}
+.dental-page .blurred-preview p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Report content within overlays */
+.dental-page .report-overlay .tab-pane {
+  margin-top: 28px;
+  padding-bottom: 8px;
+}
+.dental-page .report-overlay .tab-pane + .tab-pane {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.dental-page .report-overlay .tab-pane h4 {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 700;
+  font-size: clamp(20px, 2.5vw, 26px);
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.dental-page .report-overlay .tab-pane p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+.dental-page .report-overlay .tab-pane ul li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.dental-page .report-overlay .report-title {
+  font-family: var(--main-title-fam, "Aeonik Pro", sans-serif);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+/* ── Rotating SparkIcon period replacement ──────────── */
+@keyframes sparkSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.dental-page .spark-period {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  vertical-align: baseline;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.04em;
+  animation: sparkSpin 12s linear infinite;
+  flex-shrink: 0;
+}
+.dental-page .spark-period svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+

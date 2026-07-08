@@ -16,6 +16,10 @@ export default function About() {
   const [wordIdx, setWordIdx] = useState(0);
   const [prevWordIdx, setPrevWordIdx] = useState(-1);
 
+  // Philo carousel
+  const [philoIdx, setPhiloIdx] = useState(0);
+  const philoTrackRef = useRef<HTMLDivElement>(null);
+
   // Venn diagram hover tracking
   const [activeRegion, setActiveRegion] = useState<'left' | 'right' | 'lens' | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -81,7 +85,26 @@ export default function About() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // 3. Word Rotor Cycler
+  // 3. Philo Carousel auto-rotate
+  useEffect(() => {
+    const SLIDES = 2;
+    const timer = setInterval(() => {
+      setPhiloIdx(prev => {
+        const next = (prev + 1) % SLIDES;
+        // update track
+        if (philoTrackRef.current) {
+          philoTrackRef.current.style.transform = `translateX(-${next * 50}%)`;
+        }
+        // update dots
+        const dots = document.querySelectorAll('.philo-carousel .pc-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === next));
+        return next;
+      });
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // 4. Word Rotor Cycler
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
@@ -224,7 +247,7 @@ export default function About() {
           className="nav-menu"
           id="menuOpen"
           aria-haspopup="dialog"
-          aria-expanded={isMenuOpen}
+          {...{ 'aria-expanded': isMenuOpen ? 'true' : 'false' }}
           onClick={() => setIsMenuOpen(true)}
         >
           (&nbsp;Menu&nbsp;)
@@ -255,15 +278,18 @@ export default function About() {
           <a href="#work" onClick={() => setIsMenuOpen(false)}>
             <span className="idx">03</span> What&nbsp;We&nbsp;Do
           </a>
-          <a href="#people" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">04</span> People
+          <Link to="/dental" onClick={() => setIsMenuOpen(false)}>
+            <span className="idx">04</span> Ideom&nbsp;Dental
+          </Link>
+          <a href="#leadership" onClick={() => setIsMenuOpen(false)}>
+            <span className="idx">05</span> Leadership
           </a>
           <Link to="/free-guide" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">05</span> Free&nbsp;Guide&nbsp;
+            <span className="idx">06</span> Free&nbsp;Guide&nbsp;
             <Aperiod color="white" size="0.16em" className="mb-[0.1em]" />
           </Link>
           <a href="#contact" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">06</span> Contact
+            <span className="idx">07</span> Contact
           </a>
         </nav>
         <div className="overlay-foot">
@@ -292,7 +318,10 @@ export default function About() {
           <h1 className="disp rise d1">
             <span className="l2">We minor in advertising.</span>
             <span className="l3">
-              We major in <span className="mk">mattering.</span>
+              We major in{' '}
+              <span className="mk" style={{ display: 'inline-flex', alignItems: 'flex-end', verticalAlign: 'baseline' }}>
+                Mattering<Aperiod color="black" size="0.18em" className="ml-[0.04em]" />
+              </span>
             </span>
           </h1>
           <div className="hero-foot rise d2">
@@ -380,9 +409,9 @@ export default function About() {
                   </mask>
                 </defs>
                 {/* fills */}
-                <circle className="venn-fill fill-left" cx="250" cy="230" r="155" fill="var(--venn-left, var(--accent))" mask="url(#notC2)" />
-                <circle className="venn-fill fill-right" cx="430" cy="230" r="155" fill="var(--venn-right, var(--accent))" mask="url(#notC1)" />
-                <circle className="venn-fill fill-lens" cx="430" cy="230" r="155" fill="var(--venn-lens, var(--accent))" clipPath="url(#clipC1)" />
+                <circle className="venn-fill fill-left" cx="250" cy="230" r="155" mask="url(#notC2)" />
+                <circle className="venn-fill fill-right" cx="430" cy="230" r="155" mask="url(#notC1)" />
+                <circle className="venn-fill fill-lens" cx="430" cy="230" r="155" clipPath="url(#clipC1)" />
                 {/* rings */}
                 <circle className="venn-ring" cx="250" cy="230" r="155" />
                 <circle className="venn-ring" cx="430" cy="230" r="155" />
@@ -480,8 +509,20 @@ export default function About() {
       {/* ============ PHILOSOPHY ============ */}
       <section className="philo">
         <div className="wrap philo-grid">
-          <div className="philo-img rise">
-            <span className="cap">In the studio</span>
+          <div className="philo-img rise philo-carousel">
+            <div className="pc-track" ref={philoTrackRef}>
+              <div className="pc-slide">
+                <img src="/about-philo-new.png" alt="The Ideom Team" className="w-full h-full object-cover" />
+              </div>
+              <div className="pc-slide">
+                <img src="/about-culture2.avif" alt="Ideom Culture" className="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div className="pc-dots" aria-hidden="true">
+              <span className="pc-dot active" data-idx="0" />
+              <span className="pc-dot" data-idx="1" />
+            </div>
+            <span className="cap">The Ideom Team</span>
           </div>
           <div>
             <span className="eyebrow rise">
@@ -505,18 +546,25 @@ export default function About() {
         </div>
       </section>
 
-      {/* ============ WE ARE ___ ============ */}
-      <section className="weare">
+      {/* ============ WE ARE ___ + TEAM PHOTO OVERLAY ============ */}
+      <section className="studio-moment weare-overlay">
         <div className="wrap">
-          <div className="lead rise">We are</div>
-          <div className="rotor" id="rotor" aria-label={words.join(', ')}>
-            {words.map((word, idx) => (
-              <span key={word} className={getWordClass(idx)}>
-                {word}
-              </span>
-            ))}
+          <div className="moment-banner rise">
+            <img src="/about-culture.jpg" alt="Ideom Culture" className="w-full h-full object-cover bw-reveal" />
+            {/* Carousel overlaid on the team photo */}
+            <div className="weare-on-photo">
+              <div className="lead">We are</div>
+              <div className="rotor" id="rotor" aria-label={words.join(', ')}>
+                {words.map((word, idx) => (
+                  <span key={word} className={getWordClass(idx)}>
+                    {word}
+                  </span>
+                ))}
+              </div>
+              <p className="tail">We design, build, and deliver. No fluff, no filler — just work that matters.</p>
+            </div>
+            <span className="cap">The Ideom Team</span>
           </div>
-          <p className="tail rise d1">We design, build, and deliver. No fluff, no filler — just work that matters.</p>
         </div>
       </section>
 
@@ -737,11 +785,11 @@ export default function About() {
       </section>
 
       {/* ============ TEAM ============ */}
-      <section className="team" id="people">
+      <section className="team" id="leadership">
         <div className="wrap">
           <span className="eyebrow rise">
             <Aperiod color="black" size="11px" className="align-middle mr-2" />
-            The people
+            Leadership
           </span>
           <h2 className="disp rise d1">Experience, expertise, and wide-eyed imagination.</h2>
           <p className="intro rise d1">
@@ -751,28 +799,44 @@ export default function About() {
 
           <div className="team-grid">
             <div className="member rise">
-              <div className="por"></div>
+              <div className="por">
+                <img src="/team-fuad.jpg" alt="Fuad Kazi" className="w-full h-full object-cover" />
+              </div>
               <div className="name">
                 <span className="tok">Fuad Kazi</span>
               </div>
-              <div className="role">Founder &amp; Creative Director</div>
-              <div className="bio">Sets the studio's voice and standard. Add two lines on what they did before Ideom and one human, unexpected detail worth meeting them for.</div>
+              <div className="role">CEO / Creative Director</div>
+              <div className="bio">Sets the studio's voice and standard. Formerly leading creative campaigns at top-tier global agencies, he founded Ideom to build work that transcends traditional formats.</div>
             </div>
             <div className="member rise d1">
-              <div className="por"></div>
-              <div className="name">
-                <span className="tok">[ Name ]</span>
+              <div className="por">
+                <img src="/team-phat.jpg" alt="Phat Tran" className="w-full h-full object-cover" />
               </div>
-              <div className="role">Growth &amp; Strategy</div>
-              <div className="bio">Owns lead generation and go-to-market. Two lines of background, one human detail — the pop-up they ran, the sport they coach.</div>
+              <div className="name">
+                <span className="tok">Phat Tran</span>
+              </div>
+              <div className="role">CTO / Head of Design</div>
+              <div className="bio">Directs the technical architecture and development pipelines. With over a decade of building high-performance web systems and scaling engineering teams, he ensures our code is as clean as our designs. Outside the office, he is a mechanical keyboard builder.</div>
             </div>
             <div className="member rise d2">
-              <div className="por"></div>
-              <div className="name">
-                <span className="tok">[ Name ]</span>
+              <div className="por">
+                <img src="/team-david.jpg" alt="David Margolistar" className="w-full h-full object-cover" />
               </div>
-              <div className="role">Design &amp; Build</div>
-              <div className="bio">Turns strategy into identity, web, and content that ships. Background, then the unexpected detail that makes them them.</div>
+              <div className="name">
+                <span className="tok">David Margolistar</span>
+              </div>
+              <div className="role">Co-Founder / Growth Specialist</div>
+              <div className="bio">Guides the strategy and growth initiatives of the studio. Drawing on years of experience scaling direct-to-consumer brands and creative agencies, he helps brands find their voice in crowded markets. When offline, he's an avid runner.</div>
+            </div>
+            <div className="member rise d3">
+              <div className="por">
+                <img src="/team-mohamad.jpg" alt="Mohamad Atcha" className="w-full h-full object-cover" />
+              </div>
+              <div className="name">
+                <span className="tok">Mohamad Atcha</span>
+              </div>
+              <div className="role">Dental Marketing Strategist</div>
+              <div className="bio">Spearheads our dental marketing and healthcare strategy initiatives. He brings specialized industry insights to deliver performance campaigns that actually convert. Ask him about his magic tricks and card chemistry.</div>
             </div>
           </div>
         </div>
@@ -824,7 +888,7 @@ export default function About() {
           <div className="cta-btns rise d2">
             <Link to="/work">See the work</Link>
             <a href="mailto:info@ideom.io?subject=30-min intro">Book a 30-min intro</a>
-            <a href="mailto:info@ideom.io?subject=Ideom Dental">Ideom Dental</a>
+            <Link to="/dental">Ideom Dental</Link>
           </div>
         </div>
 
@@ -834,7 +898,7 @@ export default function About() {
               IDEOM
               <Aperiod color="white" size="0.26em" className="mb-[0.1em]" />
             </div>
-            <p className="f-tag">We minor in advertising. We major in mattering.</p>
+            <p className="f-tag">We minor in advertising. We major in Mattering<Aperiod color="white" size="0.22em" className="ml-[0.04em]" /></p>
           </div>
           <div className="f-col">
             <span className="f-ey">(&nbsp;Trouvez-nous en Ontario&nbsp;)</span>

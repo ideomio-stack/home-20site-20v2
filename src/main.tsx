@@ -8,6 +8,8 @@ import FreeGuide from './FreeGuide.tsx';
 import CaseStudyPage from './CaseStudyPage.tsx';
 import Work from './Work.tsx';
 import About from './About.tsx';
+import Dental from './Dental.tsx';
+import DentalLabGuide from './DentalLabGuide.tsx';
 import './index.css';
 
 function ScrollToTop() {
@@ -32,10 +34,12 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<App />} />
         <Route path="/work" element={<Work />} />
         <Route path="/about" element={<About />} />
+        <Route path="/dental" element={<Dental />} />
         <Route path="/case-study/:slug" element={<CaseStudyPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/free-guide" element={<FreeGuide />} />
+        <Route path="/free-guide/dental-lab" element={<DentalLabGuide />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

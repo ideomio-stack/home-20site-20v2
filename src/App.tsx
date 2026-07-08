@@ -22,11 +22,13 @@ import { ImageTrail } from './components/ImageTrail';
 import { ServicesMarquee } from './components/ServicesMarquee';
 import { ScrollDrivenTicker } from './components/ScrollDrivenTicker';
 import { CaseStudySlider } from './components/CaseStudySlider';
+import { Spark } from './components/Spark';
 
 const NAV_ITEMS = [
   { label: 'WORK', to: '/work' },
   { label: 'SERVICES', to: '/#services' },
   { label: 'ABOUT', to: '/about' },
+  { label: 'IDEOM DENTAL', to: '/dental' },
   { label: 'CONTACT', to: '/#contact' },
   { label: 'FREE GUIDE', to: '/free-guide' },
 ];
@@ -146,9 +148,8 @@ export default function App() {
       ═══════════════════════════════════════════════════ */}
       <div
         className={`pw-menu-container ${isMenuOpen ? 'is-open' : ''}`}
-        aria-hidden={isMenuOpen ? undefined : "true"}
-        aria-modal={isMenuOpen ? "true" : undefined}
         role="dialog"
+        {...(isMenuOpen ? { 'aria-modal': 'true' } : { 'aria-hidden': 'true' })}
       >
         {/* Menu header row */}
         <div
@@ -250,20 +251,20 @@ export default function App() {
             style={{ color: 'var(--main-white)' }}
             onClick={() => setIsMenuOpen(true)}
             aria-label="Open navigation menu"
-            aria-expanded={isMenuOpen ? "true" : undefined}
+            {...{ 'aria-expanded': isMenuOpen ? 'true' : 'false' }}
           >
             (MENU)
           </button>
         </div>
 
-        {/* Right: FREE GUIDE */}
+        {/* Right: IDEOM DENTAL */}
         <div style={{ pointerEvents: 'auto' }}>
           <Link
-            to="/free-guide"
-            className="pw-nav"
-            style={{ color: 'var(--main-white)', textDecoration: 'none' }}
+            to="/dental"
+            className="pw-nav flex items-end leading-none"
+            style={{ color: 'var(--main-white)', textDecoration: 'none', fontStyle: 'normal' }}
           >
-            FREE GUIDE
+            IDEOM DENTAL<Spark />
           </Link>
         </div>
       </header>
@@ -352,161 +353,161 @@ export default function App() {
 
                 <div className="relative z-40 max-w-[280px] md:max-w-[500px] lg:max-w-[700px] mx-auto px-4 md:px-0">
                   {SERVICES_LIST.map((service, i) => (
-                  <motion.div
-                    key={service.num}
-                    className="fade-in-up group"
-                    data-fade-delay={String(i * 0.05)}
-                    style={{
-                      borderTop: i === 0 ? '1px solid rgba(255,255,255,0.12)' : 'none',
-                      borderBottom: '1px solid rgba(255,255,255,0.12)',
-                    }}
-                    whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <a
-                      href="#contact"
-                      className="no-underline flex items-center justify-between w-full"
-                      style={{ padding: 'clamp(20px, 2.5vh, 36px) 0', cursor: 'pointer' }}
-                      onMouseEnter={() => setHoveredService(service.num)}
-                      onMouseLeave={() => setHoveredService(null)}
-                    >
-                      <div className="flex items-baseline gap-6 md:gap-12">
-                        <span className="pw-label" style={{ color: 'rgba(255,255,255,0.2)', minWidth: '2ch' }}>{service.num}</span>
-                        <span
-                          style={{
-                            fontFamily: 'var(--main-title-fam)',
-                            fontWeight: 700,
-                            fontSize: 'clamp(24px, 3.5vw, 56px)',
-                            lineHeight: 1,
-                            letterSpacing: '-0.04em',
-                            color: 'var(--main-white)',
-                            transition: 'letter-spacing 0.6s cubic-bezier(0.5, 1, 0.89, 1)',
-                          }}
-                          className="group-hover:tracking-wide"
-                        >
-                          {service.title}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-6 md:gap-12">
-                        <span
-                          className="pw-label hidden md:block"
-                          style={{ color: 'rgba(255,255,255,0.25)' }}
-                        >
-                          {service.tag}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: '1.5rem',
-                            color: 'rgba(255,255,255,0.2)',
-                            transition: 'var(--main-easing)',
-                          }}
-                          className="group-hover:text-white group-hover:opacity-100"
-                        >
-                          ↗
-                        </span>
-                      </div>
-                    </a>
-                  </motion.div>
-                ))}
-                
-                <AnimatePresence>
-                  {hoveredService && (
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      animate={{
-                        opacity: 1,
-                        scale: 1,
-                        x: mousePos.x - 200,
-                        y: mousePos.y - 175,
+                      key={service.num}
+                      className="fade-in-up group"
+                      data-fade-delay={String(i * 0.05)}
+                      style={{
+                        borderTop: i === 0 ? '1px solid rgba(255,255,255,0.12)' : 'none',
+                        borderBottom: '1px solid rgba(255,255,255,0.12)',
                       }}
-                      exit={{ opacity: 0, scale: 0.85 }}
-                      transition={{
-                        opacity: { duration: 0.25 },
-                        scale: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                        x: { type: "spring", damping: 30, stiffness: 200, mass: 0.5 },
-                        y: { type: "spring", damping: 30, stiffness: 200, mass: 0.5 },
-                      }}
-                      className="pointer-events-none fixed top-0 left-0 z-[60] hidden md:block"
-                      style={{ width: '380px' }}
+                      whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
+                      transition={{ duration: 0.3 }}
                     >
-                      {SERVICES_LIST.map((service) => (
-                        service.num === hoveredService && (
-                          <div
-                            key={`hover-tv-${service.num}`}
-                            className="tv-static-bg rounded-xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.9)]"
+                      <a
+                        href="#contact"
+                        className="no-underline flex items-center justify-between w-full"
+                        style={{ padding: 'clamp(20px, 2.5vh, 36px) 0', cursor: 'pointer' }}
+                        onMouseEnter={() => setHoveredService(service.num)}
+                        onMouseLeave={() => setHoveredService(null)}
+                      >
+                        <div className="flex items-baseline gap-6 md:gap-12">
+                          <span className="pw-label" style={{ color: 'rgba(255,255,255,0.2)', minWidth: '2ch' }}>{service.num}</span>
+                          <span
                             style={{
-                              background: 'rgba(10,10,10,0.92)',
-                              padding: 'clamp(16px, 2vw, 24px)',
+                              fontFamily: 'var(--main-title-fam)',
+                              fontWeight: 700,
+                              fontSize: 'clamp(24px, 3.5vw, 56px)',
+                              lineHeight: 1,
+                              letterSpacing: '-0.04em',
+                              color: 'var(--main-white)',
+                              transition: 'letter-spacing 0.6s cubic-bezier(0.5, 1, 0.89, 1)',
                             }}
+                            className="group-hover:tracking-wide"
                           >
-                            <div style={{ position: 'relative', zIndex: 2 }}>
-                              <span
-                                style={{
-                                  fontFamily: 'var(--main-title-fam)',
-                                  fontWeight: 900,
-                                  fontSize: '13px',
-                                  textTransform: 'uppercase',
-                                  letterSpacing: '0.15em',
-                                  color: 'rgba(255,255,255,0.3)',
-                                  display: 'block',
-                                  marginBottom: '6px',
-                                }}
-                              >
-                                {service.tag}
-                              </span>
-                              <h4
-                                style={{
-                                  fontFamily: 'var(--main-title-fam)',
-                                  fontWeight: 900,
-                                  fontSize: '22px',
-                                  lineHeight: 1.1,
-                                  letterSpacing: '-0.02em',
-                                  color: '#fff',
-                                  margin: '0 0 10px',
-                                  textShadow: '0 0 20px rgba(255,255,255,0.15)',
-                                }}
-                              >
-                                {service.hook}
-                              </h4>
-                              <p
-                                style={{
-                                  fontFamily: 'var(--main-title-fam)',
-                                  fontWeight: 400,
-                                  fontSize: '14px',
-                                  lineHeight: 1.5,
-                                  color: 'rgba(255,255,255,0.7)',
-                                  margin: '0 0 14px',
-                                }}
-                              >
-                                {service.body}
-                              </p>
-                              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                                {service.bullets.map((bullet: string, bi: number) => (
-                                  <li
-                                    key={bi}
-                                    style={{
-                                      fontFamily: 'var(--main-title-fam)',
-                                      fontWeight: 500,
-                                      fontSize: '12px',
-                                      lineHeight: 1.3,
-                                      color: 'rgba(255,255,255,0.5)',
-                                      display: 'flex',
-                                      alignItems: 'flex-start',
-                                      gap: '6px',
-                                    }}
-                                  >
-                                    <span style={{ color: 'rgba(255,255,255,0.3)', flexShrink: 0 }}>→</span>
-                                    {bullet}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          </div>
-                        )
-                      ))}
+                            {service.title}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-6 md:gap-12">
+                          <span
+                            className="pw-label hidden md:block"
+                            style={{ color: 'rgba(255,255,255,0.25)' }}
+                          >
+                            {service.tag}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '1.5rem',
+                              color: 'rgba(255,255,255,0.2)',
+                              transition: 'var(--main-easing)',
+                            }}
+                            className="group-hover:text-white group-hover:opacity-100"
+                          >
+                            ↗
+                          </span>
+                        </div>
+                      </a>
                     </motion.div>
-                  )}
-                </AnimatePresence>
+                  ))}
+
+                  <AnimatePresence>
+                    {hoveredService && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{
+                          opacity: 1,
+                          scale: 1,
+                          x: mousePos.x - 200,
+                          y: mousePos.y - 175,
+                        }}
+                        exit={{ opacity: 0, scale: 0.85 }}
+                        transition={{
+                          opacity: { duration: 0.25 },
+                          scale: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+                          x: { type: "spring", damping: 30, stiffness: 200, mass: 0.5 },
+                          y: { type: "spring", damping: 30, stiffness: 200, mass: 0.5 },
+                        }}
+                        className="pointer-events-none fixed top-0 left-0 z-[60] hidden md:block"
+                        style={{ width: '380px' }}
+                      >
+                        {SERVICES_LIST.map((service) => (
+                          service.num === hoveredService && (
+                            <div
+                              key={`hover-tv-${service.num}`}
+                              className="tv-static-bg rounded-xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.9)]"
+                              style={{
+                                background: 'rgba(10,10,10,0.92)',
+                                padding: 'clamp(16px, 2vw, 24px)',
+                              }}
+                            >
+                              <div style={{ position: 'relative', zIndex: 2 }}>
+                                <span
+                                  style={{
+                                    fontFamily: 'var(--main-title-fam)',
+                                    fontWeight: 900,
+                                    fontSize: '13px',
+                                    textTransform: 'uppercase',
+                                    letterSpacing: '0.15em',
+                                    color: 'rgba(255,255,255,0.3)',
+                                    display: 'block',
+                                    marginBottom: '6px',
+                                  }}
+                                >
+                                  {service.tag}
+                                </span>
+                                <h4
+                                  style={{
+                                    fontFamily: 'var(--main-title-fam)',
+                                    fontWeight: 900,
+                                    fontSize: '22px',
+                                    lineHeight: 1.1,
+                                    letterSpacing: '-0.02em',
+                                    color: '#fff',
+                                    margin: '0 0 10px',
+                                    textShadow: '0 0 20px rgba(255,255,255,0.15)',
+                                  }}
+                                >
+                                  {service.hook}
+                                </h4>
+                                <p
+                                  style={{
+                                    fontFamily: 'var(--main-title-fam)',
+                                    fontWeight: 400,
+                                    fontSize: '14px',
+                                    lineHeight: 1.5,
+                                    color: 'rgba(255,255,255,0.7)',
+                                    margin: '0 0 14px',
+                                  }}
+                                >
+                                  {service.body}
+                                </p>
+                                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                                  {service.bullets.map((bullet: string, bi: number) => (
+                                    <li
+                                      key={bi}
+                                      style={{
+                                        fontFamily: 'var(--main-title-fam)',
+                                        fontWeight: 500,
+                                        fontSize: '12px',
+                                        lineHeight: 1.3,
+                                        color: 'rgba(255,255,255,0.5)',
+                                        display: 'flex',
+                                        alignItems: 'flex-start',
+                                        gap: '6px',
+                                      }}
+                                    >
+                                      <span style={{ color: 'rgba(255,255,255,0.3)', flexShrink: 0 }}>→</span>
+                                      {bullet}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          )
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                 </div>
               </div>
@@ -618,6 +619,40 @@ export default function App() {
             </div>
           </section>
         </div>
+
+        {/* ═══════════════════════════════════════════════════
+            FREE GUIDE TEASER
+        ═══════════════════════════════════════════════════ */}
+        <section className="py-24 pw-gutter bg-transparent border-t border-black/10">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="pw-label text-black/50 mb-4 block">(&nbsp;FREE BENCHMARK GUIDE&nbsp;)</span>
+              <h2 className="pw-section-title text-black mb-6" style={{ fontSize: 'clamp(28px, 4vw, 48px)', lineHeight: 1.1 }}>
+                See where you stand next to the best advertisers in the world.
+              </h2>
+              <p className="pw-body text-black/60 mb-8" style={{ fontSize: '18px' }}>
+                Analyze benchmark data, visual hit rates, and conversion hooks from top performing campaigns.
+              </p>
+              <Link
+                to="/free-guide"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-black text-white font-bold uppercase tracking-wider text-xs hover:bg-black/90 transition-all"
+                style={{ textDecoration: 'none' }}
+              >
+                Access the Free Guide
+                <ArrowUpRight className="w-4 h-4" style={{ display: 'inline' }} />
+              </Link>
+            </div>
+            <div className="p-8 border border-black/10 bg-black/5 backdrop-blur-md flex flex-col gap-6">
+              <span className="text-black/30 text-xs font-bold uppercase tracking-widest block mb-4">WHAT'S INSIDE:</span>
+              <ul className="space-y-4 text-black/80 text-sm list-none p-0">
+                <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-black rounded-full"></span> Creative Strategy capacity planning framework</li>
+                <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-black rounded-full"></span> Visual hit-rates of over 20+ creative formats</li>
+                <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-black rounded-full"></span> Standard ad spend performance distributions</li>
+                <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-black rounded-full"></span> Hook hit-rates for offer, price anchor, and FOMO angles</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
         {/* ═══════════════════════════════════════════════════
             CONTACT

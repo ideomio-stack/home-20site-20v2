@@ -28,8 +28,8 @@ export function Aperiod({ className = "", color = 'black', size = "0.25em" }: Ap
         <motion.img
             src={src}
             alt="*"
-            className={`inline-block ml-[0.05em] flex-shrink-0 ${className}`}
-            style={{ width: size, height: size, verticalAlign: 'bottom', marginBottom: '0.05em' }}
+            className={`aperiod-asterisk ml-[0.05em] flex-shrink-0 ${className}`}
+            style={{ width: size, height: size }}
             animate={{ rotate: 360 }}
             transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
         />

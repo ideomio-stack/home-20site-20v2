@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* ── Aeonik Pro — Self-hosted font declarations ─────────────── */
 @font-face {
   font-family: 'Aeonik Pro';
@@ -50,8 +52,6 @@
   font-style: normal;
   font-display: swap;
 }
-
-@import "tailwindcss";
 
 /* stylelint-disable at-rule-no-unknown */
 @theme {
@@ -940,4 +940,13 @@ html {
   );
   pointer-events: none;
   z-index: 1;
+}
+
+/* Aperiod Asterisk base styles */
+.aperiod-asterisk {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-bottom: 0px;
+  margin-left: 0.05em;
+  flex-shrink: 0;
 }

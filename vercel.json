@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/_next/:path*", "destination": "https://ideom-dental.vercel.app/_next/:path*" },
+    { "source": "/dental", "destination": "https://ideom-dental.vercel.app/dental" },
+    { "source": "/dental/:path*", "destination": "https://ideom-dental.vercel.app/dental/:path*" },
+    { "source": "/calls", "destination": "https://ideom-dental.vercel.app/calls" },
+    { "source": "/sort", "destination": "https://ideom-dental.vercel.app/sort" },
+    { "source": "/bet", "destination": "https://ideom-dental.vercel.app/bet" },
+    { "source": "/case-logos/:path*", "destination": "https://ideom-dental.vercel.app/case-logos/:path*" },
+    { "source": "/placeholders/:path*", "destination": "https://ideom-dental.vercel.app/placeholders/:path*" },
+    { "source": "/ideom-asterisk.png", "destination": "https://ideom-dental.vercel.app/ideom-asterisk.png" },
+    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}

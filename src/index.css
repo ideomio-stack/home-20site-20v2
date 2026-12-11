@@ -339,6 +339,7 @@ html {
 .pw-menu-container.is-open nav > div:nth-child(3) .pw-menu-item { transition-delay: 0.24s; }
 .pw-menu-container.is-open nav > div:nth-child(4) .pw-menu-item { transition-delay: 0.32s; }
 .pw-menu-container.is-open nav > div:nth-child(5) .pw-menu-item { transition-delay: 0.40s; }
+.pw-menu-container.is-open nav > div:nth-child(6) .pw-menu-item { transition-delay: 0.48s; }
 
 /* ═══════════════════════════════════════════════════════════════
    PROWEB FOOTER
@@ -346,10 +347,10 @@ html {
 
 .pw-marquee-row {
   position: relative;
-  width: 100vw;
-  height: 18vw;
+  width: 100%;
+  height: clamp(56px, 16.5vw, 265px);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   overflow: hidden;
   background: transparent;
 }
@@ -360,7 +361,7 @@ html {
   letter-spacing: -1vw;
   white-space: nowrap;
   display: inline-block;
-  line-height: 1;
+  line-height: 0.85;
   margin-right: 4vw;
   flex-shrink: 0;
 }

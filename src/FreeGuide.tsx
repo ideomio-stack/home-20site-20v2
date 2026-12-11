@@ -427,7 +427,7 @@ export default function FreeGuide() {
 
             <div className="hidden md:flex items-center gap-6">
               <Link
-                to="/#contact"
+                to="/contact"
                 className="inline-flex items-center gap-4 bg-black text-white p-[10px] px-[16px] rounded-none border-2 border-black group cursor-pointer transition-all duration-300 hover:bg-white hover:text-black"
               >
                 <span className="text-sm font-bold uppercase tracking-widest">Book a Demo</span>
@@ -823,7 +823,7 @@ export default function FreeGuide() {
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-8">
                     <Link
-                      to="/#contact"
+                      to="/contact"
                       className="bg-black text-white px-12 py-6 font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-black border-2 border-black transition-all w-full sm:w-auto text-sm text-center"
                     >
                       Book a Strategy Call

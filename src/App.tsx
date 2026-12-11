@@ -1,18 +1,19 @@
 import { useProwebScrollAnimations } from './hooks/useProwebScrollAnimations';
 import { Aperiod } from './components/Aperiod';
 import { Link } from 'react-router-dom';
-import { Calendar, ArrowUpRight } from 'lucide-react';
-import React, { useState, useEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import { ScrambleText } from './components/ScrambleText';
 import { ProHeaderLine } from './components/ProHeaderLine';
-import { motion, AnimatePresence } from 'motion/react';
 
 // Data
 import { CAMPAIGNS, TRAIL_IMAGES } from './data/siteData';
+import { SERVICES_LIST } from './data/servicesList';
 
 // Components
 import { IntroController } from './components/IntroController';
@@ -22,98 +23,15 @@ import { ImageTrail } from './components/ImageTrail';
 import { ServicesMarquee } from './components/ServicesMarquee';
 import { ScrollDrivenTicker } from './components/ScrollDrivenTicker';
 import { CaseStudySlider } from './components/CaseStudySlider';
-import { Spark } from './components/Spark';
-
-const NAV_ITEMS = [
-  { label: 'WORK', to: '/work' },
-  { label: 'SERVICES', to: '/#services' },
-  { label: 'ABOUT', to: '/about' },
-  { label: 'IDEOM DENTAL', to: '/dental' },
-  { label: 'CONTACT', to: '/#contact' },
-  { label: 'FREE GUIDE', to: '/free-guide' },
-];
-
-const SERVICES_LIST = [
-  {
-    num: '01',
-    title: 'Paid Ads',
-    desc: 'Performance media across Google, Meta & beyond. We build campaigns that convert, not just get clicks.',
-    tag: 'PERFORMANCE',
-    img: "https://itscraft.com/wp-content/uploads/2025/11/SundryCraft_PaulaCodoner-1-2.jpg",
-    hook: 'Performance that pays for itself.',
-    body: 'Data-driven ad ecosystems across Google, Meta, TikTok & beyond — engineered to turn every dollar into measurable, scalable revenue.',
-    bullets: ['Full-funnel campaign architecture', 'Real-time bid optimization & creative testing', 'Custom attribution models', 'Weekly performance reporting'],
-  },
-  {
-    num: '02',
-    title: 'AI SEO',
-    desc: 'Optimised to be cited, recommended, and surfaced by ChatGPT, Perplexity, and Google\'s AI Overviews.',
-    tag: 'VISIBILITY',
-    img: "https://itscraft.com/wp-content/uploads/2025/11/SundryCraft_PaulaCodoner-8.jpg",
-    hook: 'Be the answer AI gives.',
-    body: 'Optimize your brand to be cited, recommended, and surfaced by ChatGPT, Perplexity, Gemini, and Google AI Overviews.',
-    bullets: ['Entity-based content architecture for LLM citation', 'Structured data for AI search results', 'Brand authority across AI sources', 'AI citation frequency monitoring'],
-  },
-  {
-    num: '03',
-    title: 'Email Strategy',
-    desc: 'Lifecycle campaigns, flows, and newsletters engineered to turn subscribers into loyal revenue.',
-    tag: 'RETENTION',
-    img: "https://itscraft.com/wp-content/uploads/2025/11/SundryCraft_PaulaCodoner-2.jpg",
-    hook: 'Revenue on autopilot.',
-    body: 'Lifecycle flows, retention sequences, and revenue-driving newsletters that convert one-time buyers into loyal, repeat customers.',
-    bullets: ['Welcome, abandoned cart & post-purchase flows', 'Advanced behavior-based segmentation', 'A/B testing for subject lines & CTAs', 'Klaviyo, Mailchimp & HubSpot'],
-  },
-  {
-    num: '04',
-    title: 'Brand Strategy',
-    desc: 'Positioning, identity, and messaging that makes your business impossible to ignore.',
-    tag: 'IDENTITY',
-    img: "/flower-brand-strategy.jpeg",
-    hook: 'Make them remember you.',
-    body: 'Positioning, identity, and narrative systems that differentiate your business in crowded markets — so competitors become irrelevant.',
-    bullets: ['Market positioning & competitive whitespace', 'Brand voice, tone & visual identity', 'Customer persona research', 'Brand guidelines & consistency'],
-  },
-  {
-    num: '05',
-    title: 'SEO',
-    desc: 'Technical and content-driven strategies that compound over time and own organic traffic.',
-    tag: 'AUTHORITY',
-    img: "https://itscraft.com/wp-content/uploads/2025/11/SundryCraft_PaulaCodoner-3-2.jpg",
-    hook: 'Own page one. Permanently.',
-    body: 'Technical architecture, content velocity, and authority building engineered to compound your organic traffic month over month.',
-    bullets: ['Core Web Vitals & crawlability audit', 'Content mapped to search intent', 'High-authority link acquisition', 'Competitive gap analysis'],
-  },
-  {
-    num: '06',
-    title: 'P/R',
-    desc: 'Strategic press, earned media, and thought leadership that builds lasting credibility.',
-    tag: 'INFLUENCE',
-    img: "/pr-flower-2.jpeg",
-    hook: 'Earn the spotlight.',
-    body: 'Strategic media placements, thought leadership positioning, and narrative control that build the kind of brand authority money can\'t buy.',
-    bullets: ['Earned media across tier-1 publications', 'Crisis communication & rapid response', 'Executive thought leadership', 'Media relationship development'],
-  },
-];
+import { StudioNav } from './components/StudioNav';
+import { StudioFooter } from './components/StudioFooter';
+import { ContactSection } from './components/ContactSection';
 
 export default function App() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [contactTab, setContactTab] = useState<'quote' | 'call'>('quote');
-  const [formData, setFormData] = useState({
-    name: '', email: '', message: '', budget: '', services: [] as string[]
-  });
-  const [scrolled, setScrolled] = useState(false);
   const [hoveredService, setHoveredService] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useProwebScrollAnimations();
-
-  // Track scroll for header state
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -123,151 +41,10 @@ export default function App() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  // Lock body scroll when menu open
-  useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [isMenuOpen]);
-
-  const handleServiceToggle = (service: string) => {
-    setFormData(prev => ({
-      ...prev,
-      services: prev.services.includes(service)
-        ? prev.services.filter(s => s !== service)
-        : [...prev.services, service]
-    }));
-  };
-
   return (
     <div className="min-h-screen" style={{ background: 'var(--main-grey)' }}>
       <IntroController />
-
-      {/* ═══════════════════════════════════════════════════
-          FULLSCREEN MENU — must come BEFORE header in DOM
-          so it renders above everything
-      ═══════════════════════════════════════════════════ */}
-      <div
-        className={`pw-menu-container ${isMenuOpen ? 'is-open' : ''}`}
-        role="dialog"
-        {...(isMenuOpen ? { 'aria-modal': 'true' } : { 'aria-hidden': 'true' })}
-      >
-        {/* Menu header row */}
-        <div
-          className="flex items-center justify-between flex-shrink-0"
-          style={{ padding: '20px clamp(20px, 4vw, 60px)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}
-        >
-          <span className="pw-logo flex items-end leading-none" style={{ color: 'var(--main-white)' }}>
-            IDEOM<Aperiod color="white" size="0.26em" />
-          </span>
-          <button
-            className="pw-menu-toggler"
-            style={{ color: 'var(--main-white)' }}
-            onClick={() => setIsMenuOpen(false)}
-            aria-label="Close menu"
-          >
-            (CLOSE)
-          </button>
-        </div>
-
-        {/* Nav links */}
-        <nav
-          className="flex flex-col justify-center flex-grow pw-overflow"
-          style={{ padding: '6vh clamp(20px, 4vw, 60px)' }}
-        >
-          {NAV_ITEMS.map(({ label, to }, idx) => (
-            <div key={label} className="pw-overflow" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <Link
-                to={to}
-                className="pw-menu-item"
-                style={{
-                  color: 'var(--main-white)',
-                  textDecoration: 'none',
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  justifyContent: 'space-between',
-                  paddingTop: 'clamp(12px, 1.5vh, 20px)',
-                  paddingBottom: 'clamp(12px, 1.5vh, 20px)',
-                  transitionDelay: isMenuOpen ? `${0.1 + idx * 0.08}s` : '0s',
-                }}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span>{label}</span>
-                <span style={{ fontSize: '0.4em', opacity: 0.3, letterSpacing: '0.2em' }}>↗</span>
-              </Link>
-            </div>
-          ))}
-        </nav>
-
-        {/* Bottom social row */}
-        <div
-          className="flex items-center justify-between flex-shrink-0"
-          style={{
-            padding: '20px clamp(20px, 4vw, 60px)',
-            borderTop: '1px solid rgba(255,255,255,0.08)',
-          }}
-        >
-          <a href="https://www.linkedin.com/company/just-an-ideom" target="_blank" rel="noopener noreferrer" className="pw-nav" style={{ color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>LINKEDIN</a>
-          <span className="pw-nav" style={{ color: 'rgba(255,255,255,0.25)' }}>© 2026 IDEOM</span>
-        </div>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════
-          NAVBAR — fixed, mix-blend-mode:difference
-      ═══════════════════════════════════════════════════ */}
-      <header
-        id="pw-masthead"
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 100,
-          padding: '20px clamp(20px, 4vw, 60px)',
-          mixBlendMode: 'difference',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          pointerEvents: 'none',
-        }}
-      >
-        {/* Logo — spinning Aperiod asterisk */}
-        <Link
-          to="/"
-          className="pw-logo flex items-end leading-none"
-          style={{
-            color: 'var(--main-white)',
-            textDecoration: 'none',
-            pointerEvents: 'auto',
-          }}
-        >
-          IDEOM<Aperiod color="white" size="0.26em" />
-        </Link>
-
-        {/* Center menu toggler */}
-        <div style={{ pointerEvents: 'auto' }}>
-          <button
-            id="pw-menu-btn"
-            className="pw-menu-toggler"
-            style={{ color: 'var(--main-white)' }}
-            onClick={() => setIsMenuOpen(true)}
-            aria-label="Open navigation menu"
-            {...{ 'aria-expanded': isMenuOpen ? 'true' : 'false' }}
-          >
-            (MENU)
-          </button>
-        </div>
-
-        {/* Right: IDEOM DENTAL */}
-        <div style={{ pointerEvents: 'auto' }}>
-          <Link
-            to="/dental"
-            className="pw-nav flex items-end leading-none"
-            style={{ color: 'var(--main-white)', textDecoration: 'none', fontStyle: 'normal' }}
-          >
-            IDEOM DENTAL<Spark />
-          </Link>
-        </div>
-      </header>
+      <StudioNav />
 
       <main className="w-full overflow-x-hidden">
 
@@ -657,216 +434,10 @@ export default function App() {
         {/* ═══════════════════════════════════════════════════
             CONTACT
         ═══════════════════════════════════════════════════ */}
-        <section id="contact" className="py-24 pw-gutter" style={{ background: 'var(--main-grey)' }}>
-          <div className="max-w-6xl mx-auto">
-
-            <ProHeaderLine className="pw-f-contact-title" style={{ margin: '0 0 20px' }}>
-              <span>LET'S WORK TOGETHER</span>
-            </ProHeaderLine>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mt-12">
-              {/* Left: CTA copy */}
-              <div className="lg:col-span-4 fade-in-up">
-                <h2
-                  className="pw-title mb-8"
-                  style={{ fontSize: 'clamp(40px, 5.5vw, 96px)' }}
-                >
-                  Ready to<br />
-                  <em className="pw-italic" style={{ color: '#888' }}>Get started</em>
-                </h2>
-                <p className="pw-body" style={{ fontSize: '18px', color: '#666', lineHeight: 1.6 }}>
-                  No sales pitch — just honest advice on whether we're the right fit.
-                </p>
-              </div>
-
-              {/* Right: form */}
-              <div className="lg:col-span-8 fade-in-up" data-fade-delay="0.15">
-                {/* Tabs */}
-                <div className="flex gap-8 mb-10" style={{ borderBottom: 'var(--border-heavy)' }}>
-                  {(['quote', 'call'] as const).map(tab => (
-                    <button
-                      key={tab}
-                      onClick={() => setContactTab(tab)}
-                      className="pw-section-title pb-4"
-                      style={{
-                        fontSize: 'clamp(18px, 2vw, 28px)',
-                        borderBottom: contactTab === tab ? '4px solid #000' : '4px solid transparent',
-                        marginBottom: '-4px',
-                        opacity: contactTab === tab ? 1 : 0.3,
-                        background: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        transition: 'var(--main-easing)',
-                        outline: 'none',
-                      }}
-                    >
-                      {tab === 'quote' ? 'Request a quote' : 'Book a free call'}
-                    </button>
-                  ))}
-                </div>
-
-                {contactTab === 'quote' ? (
-                  <form onSubmit={(e) => e.preventDefault()}>
-                    <div className="pw-form-row">
-                      <label className="pw-label pt-3">NAME</label>
-                      <input type="text" required placeholder="Full name" value={formData.name} onChange={e => setFormData(p => ({ ...p, name: e.target.value }))} />
-                    </div>
-                    <div className="pw-form-row">
-                      <label className="pw-label pt-3">EMAIL</label>
-                      <input type="email" required placeholder="Business email" value={formData.email} onChange={e => setFormData(p => ({ ...p, email: e.target.value }))} />
-                    </div>
-                    <div className="pw-form-row">
-                      <label className="pw-label pt-3">MESSAGE</label>
-                      <textarea required placeholder="Tell us about your project" value={formData.message} onChange={e => setFormData(p => ({ ...p, message: e.target.value }))} />
-                    </div>
-                    <div className="pw-form-row">
-                      <label className="pw-label pt-3">BUDGET</label>
-                      <select
-                        required
-                        aria-label="Budget range"
-                        value={formData.budget}
-                        onChange={e => setFormData(p => ({ ...p, budget: e.target.value }))}
-                        style={{ padding: 0, border: 'none', outline: 'none', fontSize: '28px', fontFamily: 'var(--main-text-fam)', background: 'transparent', textAlign: 'right', cursor: 'pointer', appearance: 'none' }}
-                      >
-                        <option value="">Select...</option>
-                        <option value="5k-10k">$5K – $10K</option>
-                        <option value="10k-25k">$10K – $25K</option>
-                        <option value="25k-50k">$25K – $50K</option>
-                        <option value="50k+">$50K +</option>
-                      </select>
-                    </div>
-
-                    <div className="mt-8 mb-10">
-                      <div className="pw-label mb-6" style={{ opacity: 0.5 }}>HOW CAN WE HELP</div>
-                      <div className="flex flex-wrap gap-3">
-                        {['Ads', 'AI SEO', 'SEO', 'Email', 'P/R', 'Brand Strategy'].map(service => (
-                          <button
-                            key={service}
-                            type="button"
-                            onClick={() => handleServiceToggle(service)}
-                            className="pw-nav"
-                            style={{
-                              padding: '10px 20px',
-                              border: formData.services.includes(service) ? '2px solid #000' : '2px solid rgba(0,0,0,0.2)',
-                              background: formData.services.includes(service) ? '#000' : 'transparent',
-                              color: formData.services.includes(service) ? '#fff' : '#000',
-                              cursor: 'pointer',
-                              transition: 'var(--main-easing-fast)',
-                              outline: 'none',
-                            }}
-                          >
-                            {service}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div style={{ borderTop: 'var(--border-heavy)', paddingTop: '30px', marginTop: '10px' }}>
-                      <button type="submit" className="pw-submit-btn">Send message →</button>
-                    </div>
-                  </form>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="pw-section-title mb-4" style={{ fontSize: '28px' }}>No sales pitch</h3>
-                      <p className="pw-body" style={{ fontSize: '18px', color: '#666' }}>
-                        Just honest advice on whether we're the right fit. Let's bring your vision to life!
-                      </p>
-                    </div>
-                    <div className="flex flex-col gap-4">
-                      {[
-                        { label: '15 Min Meeting', sub: 'Quick alignment call', href: 'https://portal.ideom.io/widget/booking/gDSNwtHTHOesH52PujCg' },
-                        { label: '30 Min Meeting', sub: 'Deep dive strategy', href: 'https://portal.ideom.io/widget/booking/XfvzSstcxxqp36Zr2e6h' },
-                      ].map(({ label, sub, href }) => (
-                        <a
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-center justify-between py-5 no-underline transition-all"
-                          style={{ borderBottom: 'var(--border-heavy)', textDecoration: 'none' }}
-                        >
-                          <div className="flex items-center gap-4">
-                            <div style={{ width: 48, height: 48, background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                              <Calendar className="w-5 h-5 text-white" />
-                            </div>
-                            <div>
-                              <div className="pw-section-title" style={{ fontSize: '22px' }}>{label}</div>
-                              <div className="pw-label" style={{ opacity: 0.4, marginTop: 4 }}>{sub}</div>
-                            </div>
-                          </div>
-                          <ArrowUpRight className="w-6 h-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
+        <ContactSection />
       </main>
 
-      {/* ═══════════════════════════════════════════════════
-          FOOTER
-      ═══════════════════════════════════════════════════ */}
-      <footer style={{ background: 'var(--main-black)', color: 'var(--main-white)' }}>
-
-        {/* Full-width brand marquee */}
-        <div className="pw-marquee-row" style={{ height: '22vw', minHeight: 100 }}>
-          <div className="pw-marquee-inner">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <span key={i} style={{ color: 'var(--main-white)' }}>
-                IDEOM<span style={{ display: 'inline-flex', alignItems: 'center', margin: '0 1vw 0 4vw' }}><Aperiod color="white" size="0.35em" /></span>
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Footer body */}
-        <div className="pw-gutter" style={{ paddingBottom: 60 }}>
-          <div className="max-w-6xl mx-auto">
-
-            {/* Top row */}
-            <div className="pw-f-top-row" style={{ borderBottom: 'var(--border-heavy-white)', marginBottom: 60 }}>
-              <span>IDEOM<Aperiod color="white" size="0.18em" /></span>
-              <a href="#" className="pw-nav" style={{ color: 'rgba(255,255,255,0.4)', textDecoration: 'none' }}>↑ BACK TO TOP</a>
-            </div>
-
-            {/* Address grid */}
-            <div className="pw-address-grid">
-              <div>
-                <h4>IDEOM STUDIO</h4>
-                <p>92 Main St, Erin, ON<br />N0B 1T0, Canada</p>
-                <a href="tel:+16479695294" style={{ color: 'var(--main-white)', textDecoration: 'none' }}>+1 647-969-5294</a>
-              </div>
-              <div>
-                <h4>GET IN TOUCH</h4>
-                <a href="mailto:info@ideom.io" style={{ color: 'var(--main-white)', textDecoration: 'none' }}>info@ideom.io</a>
-                <p style={{ marginTop: 20, opacity: 0.4, fontSize: 15 }}>Open Mon–Fri, 9am–6pm EST</p>
-              </div>
-            </div>
-
-            {/* Social row */}
-            <div className="pw-social-row" style={{ borderTop: 'var(--border-heavy-white)' }}>
-              <a href="https://www.linkedin.com/company/just-an-ideom" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--main-white)', textDecoration: 'none' }}>LINKEDIN</a>
-            </div>
-
-            {/* Copyright */}
-            <div
-              className="flex flex-col md:flex-row items-center justify-between gap-4"
-              style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 30, marginTop: 10 }}
-            >
-              <p className="pw-label" style={{ opacity: 0.3, color: 'var(--main-white)' }}>© 2026 IDEOM DIGITAL MARKETING. ALL RIGHTS RESERVED.</p>
-              <div className="flex gap-8">
-                <Link to="/privacy-policy" className="pw-label" style={{ opacity: 0.3, color: 'var(--main-white)', textDecoration: 'none' }}>PRIVACY POLICY</Link>
-                <Link to="/terms-of-service" className="pw-label" style={{ opacity: 0.3, color: 'var(--main-white)', textDecoration: 'none' }}>TERMS</Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </footer>
+      <StudioFooter />
     </div>
   );
 }

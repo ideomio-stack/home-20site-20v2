@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from 'react-router-dom';
 import { Aperiod } from './Aperiod';
+import { MENU_ITEMS } from './StudioNav';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade } from 'swiper/modules';
 import { z } from 'zod';
@@ -36,7 +37,7 @@ const CountUp = ({ value, prefix = "", suffix = "", className = "" }: { value: n
   }, [isInView, value, count]);
 
   return (
-    <span ref={ref} className={`font-bold leading-none inline-flex items-baseline ${className}`}>
+    <span ref={ref} className={`font-bold leading-none inline-flex items-baseline tabular-nums ${className}`}>
       {prefix}<motion.span>{rounded}</motion.span>
       {suffix && <span className="text-[0.5em] font-medium ml-1 opacity-70 translate-y-[-0.2em] self-start">{suffix}</span>}
     </span>
@@ -49,10 +50,10 @@ const Marquee = ({ children, reverse = false }: { children: React.ReactNode; rev
       initial={{ x: reverse ? "-50%" : 0 }}
       animate={{ x: reverse ? 0 : "-50%" }}
       transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-      className="flex shrink-0"
+      className="flex shrink-0 w-max"
     >
-      {children}
-      {children}
+      <div className="flex shrink-0">{children}{children}{children}</div>
+      <div className="flex shrink-0">{children}{children}{children}</div>
     </motion.div>
   </div>
 );
@@ -257,7 +258,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
   const validData = validationResult.data;
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white overflow-x-hidden">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-[100] px-6 py-8 md:px-12 flex justify-between items-center bg-transparent mix-blend-difference text-white">
         <Link to="/" className="text-3xl font-bold tracking-tighter flex items-end leading-none">
@@ -297,20 +298,31 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             </div>
 
             <div className="flex flex-col items-center justify-center flex-grow">
-              {['WORK', 'SERVICES', 'ABOUT', 'CONTACT'].map((item, i) => (
+              {MENU_ITEMS.map(({ label, to, external, isDental }, i) => (
                 <motion.div
-                  key={item}
+                  key={label}
                   initial={{ y: 100, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: i * 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <Link
-                    to={item === 'WORK' ? '/work' : '/'}
-                    className="text-7xl md:text-[min(10vw,150px)] font-bold tracking-tighter uppercase leading-[0.9] hover:italic transition-all duration-500"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item}
-                  </Link>
+                  {external ? (
+                    <a
+                      href={to}
+                      className="text-6xl md:text-[min(8.5vw,130px)] font-bold tracking-tighter uppercase leading-[0.95] hover:italic transition-all duration-500"
+                      style={{ color: isDental ? '#176B60' : undefined }}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={to}
+                      className="text-6xl md:text-[min(8.5vw,130px)] font-bold tracking-tighter uppercase leading-[0.95] hover:italic transition-all duration-500"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {label}
+                    </Link>
+                  )}
                 </motion.div>
               ))}
             </div>
@@ -338,7 +350,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-7xl md:text-[10rem] font-bold max-w-6xl mx-auto mb-10 tracking-tighter leading-[0.85] uppercase"
+            className="text-5xl sm:text-7xl md:text-[10rem] font-bold max-w-6xl mx-auto mb-10 tracking-tighter leading-[0.85] uppercase"
           >
             {validData.hero.headline.text} <span className="italic lowercase font-normal text-white/40">{validData.hero.headline.subtext}</span> <CountUp value={validData.hero.headline.number} prefix={validData.hero.headline.prefix} suffix={validData.hero.headline.suffix} />
           </motion.h1>

@@ -8,20 +8,36 @@ import FreeGuide from './FreeGuide.tsx';
 import CaseStudyPage from './CaseStudyPage.tsx';
 import Work from './Work.tsx';
 import About from './About.tsx';
-import Dental from './Dental.tsx';
+import Services from './Services.tsx';
+import Contact from './Contact.tsx';
 import DentalLabGuide from './DentalLabGuide.tsx';
+import { EXTERNAL_DENTAL_URL } from './components/StudioNav.tsx';
 import './index.css';
 
+function DentalRedirect() {
+  useEffect(() => {
+    window.location.replace(EXTERNAL_DENTAL_URL);
+  }, []);
+  return null;
+}
+
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'instant'
     });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -33,8 +49,11 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/services" element={<Services />} />
         <Route path="/about" element={<About />} />
-        <Route path="/dental" element={<Dental />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/dental" element={<DentalRedirect />} />
+        <Route path="/dental/*" element={<DentalRedirect />} />
         <Route path="/case-study/:slug" element={<CaseStudyPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />

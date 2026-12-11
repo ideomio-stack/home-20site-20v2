@@ -269,28 +269,25 @@ export default function About() {
           </button>
         </div>
         <nav className="overlay-nav">
+          <a href="/dental" style={{ color: '#176B60' }} onClick={() => setIsMenuOpen(false)}>
+            <span className="idx" style={{ color: '#176B60' }}>01</span> Ideom&nbsp;Dental
+          </a>
+          <Link to="/work" onClick={() => setIsMenuOpen(false)}>
+            <span className="idx">02</span> Work
+          </Link>
+          <Link to="/services" onClick={() => setIsMenuOpen(false)}>
+            <span className="idx">03</span> Services
+          </Link>
           <Link to="/" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">01</span> Home
+            <span className="idx">04</span> Home
           </Link>
-          <a href="#recipe" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">02</span> The&nbsp;Studio
-          </a>
-          <a href="#work" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">03</span> What&nbsp;We&nbsp;Do
-          </a>
-          <Link to="/dental" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">04</span> Ideom&nbsp;Dental
+          <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
+            <span className="idx">05</span> Contact
           </Link>
-          <a href="#leadership" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">05</span> Leadership
-          </a>
           <Link to="/free-guide" onClick={() => setIsMenuOpen(false)}>
             <span className="idx">06</span> Free&nbsp;Guide&nbsp;
             <Aperiod color="white" size="0.16em" className="mb-[0.1em]" />
           </Link>
-          <a href="#contact" onClick={() => setIsMenuOpen(false)}>
-            <span className="idx">07</span> Contact
-          </a>
         </nav>
         <div className="overlay-foot">
           <a href="https://www.linkedin.com/company/just-an-ideom" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>
@@ -351,20 +348,9 @@ export default function About() {
               We help brands make things that <span className="em-ink">actually matter</span> to people.
             </p>
             <p>
-              Brands that want to take up space in crowded spaces (like, ahem, the internet). Brands that want to get people talking. Brands that
-              want to connect what they have to say to what people care about — that ever-elusive thing called <em>relevance</em>.
-            </p>
-            <p>
-              Ideom is a modern creative studio with a human-first lens. We've taken the best of advertising, design, and design thinking, then
-              married it to a deep understanding of culture, consumer, and content — to build an effective way for brands to matter. Not just today.
-              For a long time.
-            </p>
-            <p>
-              Because whether it's a video series, a social post, a launch campaign, a rebrand, an event, or a stunt — if we can't answer{' '}
-              <em>"why does this matter?"</em>…
-              <span className="kick">
-                <span className="em-ink">well, then we probably shouldn't be doing it at all.</span>
-              </span>
+              We blend advertising, design, and cultural insight to build real <em>relevance</em> — because if we can't answer{' '}
+              <em>"why does this matter?"</em>,{' '}
+              <span className="em-ink">we shouldn't be making it at all.</span>
             </p>
           </div>
         </div>
@@ -888,7 +874,7 @@ export default function About() {
           <div className="cta-btns rise d2">
             <Link to="/work">See the work</Link>
             <a href="mailto:info@ideom.io?subject=30-min intro">Book a 30-min intro</a>
-            <Link to="/dental">Ideom Dental</Link>
+            <a href="/dental">Ideom Dental</a>
           </div>
         </div>
 

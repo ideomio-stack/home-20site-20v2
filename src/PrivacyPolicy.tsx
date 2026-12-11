@@ -21,7 +21,7 @@ export default function PrivacyPolicy() {
           </Link>
 
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[#6B6B6B]">
-            <Link to="/#services" className="hover:text-black transition-colors">Services</Link>
+            <Link to="/services" className="hover:text-black transition-colors">Services</Link>
             <Link to="/#work" className="hover:text-black transition-colors">Work</Link>
             <Link to="/#about" className="hover:text-black transition-colors">About</Link>
           </div>
@@ -31,7 +31,7 @@ export default function PrivacyPolicy() {
               Free Guide
             </Link>
             <Link
-              to="/#contact"
+              to="/contact"
               className="inline-flex items-center gap-4 bg-[#eaeaea] p-[12px] px-[18px] rounded-[20px] border border-black/10 group cursor-pointer transition-all duration-300 scale-90 origin-left"
             >
               <div className="w-12 h-12 rounded-[14px] flex items-center justify-center bg-white shadow-sm overflow-hidden">
@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
       {isMenuOpen && (
         <div className="fixed inset-0 z-40 bg-[#F5F5F5] pt-24 px-6 md:hidden">
           <div className="flex flex-col gap-6 text-2xl font-medium text-black">
-            <Link to="/#services" onClick={() => setIsMenuOpen(false)}>Services</Link>
+            <Link to="/services" onClick={() => setIsMenuOpen(false)}>Services</Link>
             <Link to="/#work" onClick={() => setIsMenuOpen(false)}>Work</Link>
             <Link to="/#about" onClick={() => setIsMenuOpen(false)}>About</Link>
             <Link to="/free-guide" onClick={() => setIsMenuOpen(false)} className="text-[#1F2F2A]">Free Guide</Link>
@@ -257,7 +257,7 @@ export default function PrivacyPolicy() {
               <ul className="space-y-4 text-[#6B6B6B]">
                 <li><Link to="/#about" className="hover:text-black transition-colors">About us</Link></li>
                 <li><Link to="/#work" className="hover:text-black transition-colors">Work</Link></li>
-                <li><Link to="/#services" className="hover:text-black transition-colors">Services</Link></li>
+                <li><Link to="/services" className="hover:text-black transition-colors">Services</Link></li>
                 <li><Link to="/free-guide" className="hover:text-black transition-colors">Free Guide</Link></li>
               </ul>
             </div>

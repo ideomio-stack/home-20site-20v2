@@ -12,6 +12,8 @@ import {
 import { Link } from 'react-router-dom';
 import { CASE_STUDIES } from './data/siteData';
 import { WordReveal } from './components/WordReveal';
+import { MENU_ITEMS } from './components/StudioNav';
+import { StudioFooter } from './components/StudioFooter';
 
 const Cursor = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -118,20 +120,31 @@ const Navbar = () => {
             </div>
 
             <div className="flex flex-col items-center justify-center flex-grow">
-              {['WORK', 'SERVICES', 'ABOUT', 'CONTACT'].map((item, i) => (
+              {MENU_ITEMS.map(({ label, to, external, isDental }, i) => (
                 <motion.div
-                  key={item}
+                  key={label}
                   initial={{ y: 100, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: i * 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <Link
-                    to={item === 'WORK' ? '/work' : (item === 'ABOUT' ? '/about' : '/')}
-                    className="text-7xl md:text-[min(10vw,150px)] font-bold tracking-tighter uppercase leading-[0.9] hover:italic transition-all duration-500"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item}
-                  </Link>
+                  {external ? (
+                    <a
+                      href={to}
+                      className="text-6xl md:text-[min(8.5vw,130px)] font-bold tracking-tighter uppercase leading-[0.95] hover:italic transition-all duration-500"
+                      style={{ color: isDental ? '#176B60' : undefined }}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={to}
+                      className="text-6xl md:text-[min(8.5vw,130px)] font-bold tracking-tighter uppercase leading-[0.95] hover:italic transition-all duration-500"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {label}
+                    </Link>
+                  )}
                 </motion.div>
               ))}
             </div>
@@ -180,55 +193,23 @@ const MagneticButton = ({ children }: { children: React.ReactNode }) => {
 
 const HeroHeader = () => {
   return (
-    <header className="relative w-full h-[110vh] flex items-center justify-start overflow-hidden">
+    <header className="relative w-full min-h-[85vh] bg-black text-white flex items-center justify-start overflow-hidden pt-28 pb-20">
       <motion.div
-        className="absolute inset-0 z-20 bg-black flex items-center justify-start px-6 md:px-12 pointer-events-none"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 flex flex-col leading-[0.9] font-bold tracking-tighter uppercase select-none px-6 md:px-12"
       >
-        <motion.div
-          initial={{ scale: 4, x: '-8%' }}
-          animate={{ scale: 1, x: 0 }}
-          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col leading-[0.82] font-bold tracking-tighter uppercase select-none"
-        >
-          <span className="text-[18vw] text-white">
-            <WordReveal text="CRAFTING" />
-          </span>
-          <span className="text-[18vw] text-white/30 italic">
-            <WordReveal text="DIGITAL" delay={0.2} />
-          </span>
-          <span className="text-[18vw] text-white">
-            <WordReveal text="IDEOMS" delay={0.4} />
-          </span>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.4, duration: 0.8, ease: 'easeOut' }}
-        className="relative z-10 flex flex-col leading-[0.82] font-bold tracking-tighter uppercase select-none px-6 md:px-12"
-      >
-        {/* CRAFTING + spinning asterisk on the right */}
         <div className="flex items-center gap-6">
-          <span className="text-[18vw] text-black leading-[0.82]">Crafting</span>
-          <Aperiod color="black" size="5vw" className="opacity-[0.18] mt-[1vw]" />
+          <span className="text-[16vw] md:text-[14vw] text-white">CRAFTING</span>
+          <Aperiod color="white" size="4vw" className="opacity-30 mt-[1vw]" />
         </div>
-        <span className="text-[18vw] text-black/20 italic">Digital</span>
-        <div className="flex items-center gap-12">
-          <span className="text-[18vw] text-black">ideoms</span>
-          <motion.div
-            initial={{ rotate: 0, opacity: 0, scale: 0 }}
-            animate={{ rotate: 360, opacity: 1, scale: 1 }}
-            transition={{ delay: 2.8, duration: 2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[10vw] h-[10vw] flex items-center justify-center text-black/5"
-          >
-            <Asterisk size="100%" strokeWidth={1} />
-          </motion.div>
-        </div>
+        <span className="text-[16vw] md:text-[14vw] text-white/35 italic font-normal">DIGITAL</span>
+        <span className="text-[16vw] md:text-[14vw] text-white">IDEOMS</span>
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 3.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         className="absolute bottom-12 right-6 md:right-12 max-w-sm text-right z-30 hidden md:flex flex-col items-end gap-12"
@@ -403,7 +384,7 @@ export default function Work() {
 
               <MagneticButton>
                 <Link
-                  to="/"
+                  to="/contact"
                   className="group relative inline-flex items-center justify-center w-64 h-64 rounded-full glass border border-white/10 hover:border-white/50 transition-colors duration-500 z-10"
                 >
                   <div className="absolute inset-0 bg-white scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full" />
@@ -418,62 +399,7 @@ export default function Work() {
         </div>
       </main>
 
-      <footer className="bg-black text-white pt-40 pb-12 px-6 md:px-12 border-t border-white/5 relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-[50vw] h-[50vw] bg-white/5 blur-[150px] rounded-full translate-y-1/2 translate-x-1/2" />
-
-        <div className="max-w-[1440px] mx-auto relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-24 mb-40 text-left">
-            <div className="col-span-1 lg:col-span-2 space-y-12">
-              <span className="text-4xl font-bold tracking-tighter uppercase flex items-end leading-none">
-                IDEOM
-                <Aperiod color="white" size="0.2em" />
-              </span>
-              <p className="text-3xl md:text-5xl text-neutral-400 font-medium leading-tight max-w-xl">
-                Transforming the digital landscape through intentional design.
-              </p>
-              <div className="flex gap-6">
-                {[
-                  { Icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/company/just-an-ideom' },
-                ].map(({ Icon, label, href }, i) => (
-                  <a key={i} href={href} target="_blank" rel="noopener noreferrer" title={label} aria-label={label} className="w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-white hover:text-black transition-all duration-500 border border-white/10 text-white">
-                    <Icon size={24} />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-10">
-              <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-white/60">Capabilities</h4>
-              <ul className="space-y-4 text-sm font-medium text-neutral-400">
-                {['Ads', 'AI SEO Optimization', 'SEO Optimization', 'Email Strategy', 'P/R', 'Brand Strategy'].map((item) => (
-                  <li key={item} className="hover:text-white transition-colors cursor-default">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-10">
-              <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-white/60">Get in touch</h4>
-              <div className="space-y-6 text-2xl font-medium">
-                <p>info@ideom.io</p>
-                <p>+1 647-969-5294</p>
-                <p className="text-neutral-400 text-lg">92 Main St, Erin, ON <br /> N0B 1T0</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-12 justify-between items-center pt-12 border-t border-white/5">
-            <div className="flex gap-12 text-[10px] font-bold uppercase tracking-[0.3em] text-white/20">
-              <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
-            </div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/20">
-              © 2026 IDEOM STUDIO
-            </p>
-          </div>
-        </div>
-      </footer>
+      <StudioFooter />
     </div>
   );
 }

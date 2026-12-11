@@ -209,9 +209,9 @@ export default function DentalLabGuide() {
           </Link>
 
           <div className="flex items-center gap-8">
-            <Link to="/dental" className="text-sm font-bold uppercase tracking-wider opacity-60 hover:opacity-100 transition-opacity">
+            <a href="/dental" className="text-sm font-bold uppercase tracking-wider opacity-60 hover:opacity-100 transition-opacity">
               (&nbsp;Back to Dental&nbsp;)
-            </Link>
+            </a>
             <button
               onClick={() => setIsMenuOpen(true)}
               className="text-black hover:opacity-60 transition-opacity"
@@ -248,10 +248,12 @@ export default function DentalLabGuide() {
               </button>
             </div>
             <nav className="flex flex-col gap-6 text-4xl md:text-6xl font-bold tracking-tighter max-w-4xl">
-              <Link to="/" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">01 Home</Link>
-              <Link to="/work" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">02 What We Do</Link>
-              <Link to="/about" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">03 About Us</Link>
-              <Link to="/dental" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">04 Ideom Dental</Link>
+              <a href="/dental" style={{ color: '#176B60' }} onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">01 Ideom Dental</a>
+              <Link to="/work" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">02 Work</Link>
+              <Link to="/services" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">03 Services</Link>
+              <Link to="/about" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">04 About</Link>
+              <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">05 Contact</Link>
+              <Link to="/free-guide" onClick={() => setIsMenuOpen(false)} className="hover:line-through transition-all">06 Free Guide</Link>
             </nav>
             <div className="flex flex-col sm:flex-row justify-between gap-6 opacity-40 text-xs font-bold uppercase tracking-widest">
               <span>92 Main St, Erin, ON</span>
@@ -445,7 +447,7 @@ export default function DentalLabGuide() {
             </span>
           </Link>
           <div className="flex gap-8 text-[11px] font-bold uppercase tracking-[0.2em] opacity-40">
-            <Link to="/dental" className="hover:opacity-100 transition-opacity">Dental Page</Link>
+            <a href="/dental" className="hover:opacity-100 transition-opacity">Dental Page</a>
             <Link to="/privacy-policy" className="hover:opacity-100 transition-opacity">Privacy</Link>
             <Link to="/terms-of-service" className="hover:opacity-100 transition-opacity">Terms</Link>
           </div>
